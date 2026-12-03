@@ -2,7 +2,7 @@
 
 An unofficial study guide for anesthesiology residents, built on the American Board of Anesthesiology's Initial Certification Content Outline (BASIC and ADVANCED).
 
-**Open the guide:** https://tjsmith41.github.io/boards-guide/
+**Open the guide:** https://boardsnavigator.com/
 
 **Made by AI.** Everything here should be independently verified.
 
