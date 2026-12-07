@@ -821,6 +821,9 @@ a.btn { text-decoration: none; }
 .tr-meta { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--muted); }
 .tr-sum { margin: 8px 0 0; font-size: var(--fs-ui); line-height: 1.55; overflow-wrap: break-word; }
 .tr-sum.none { color: var(--muted); font-style: italic; }
+.tr-title { margin: 8px 0 0; font-size: var(--fs-ui); line-height: 1.5; overflow-wrap: break-word; }
+.tr-title span { color: var(--muted); font-weight: 700; }
+.tr-title + .tr-sum { margin-top: 4px; }
 .tr-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 8px 0 0; font-size: var(--fs-sm); }
 .tr-links a { color: var(--trials); font-weight: 700; overflow-wrap: anywhere; }
 .tr-links .linkish { font-size: var(--fs-sm); }
@@ -1213,7 +1216,7 @@ a.btn { text-decoration: none; }
     var ns = [];
     x[3].forEach(function (c) { var n = byCode.get(c); if (n && n.extra && n.depth > 0 && ns.indexOf(n) < 0) ns.push(n); });
     if (!ns.length) return;
-    var t = { id: x[0], name: x[1], year: x[2], label: x[1] + " (" + x[2] + ")", nodes: ns, node: ns[0], core: !!x[4], norm: norm(x[1] + " " + x[2]), w: words(x[1]), rec: null, hay: "" };
+    var t = { id: x[0], name: x[1], year: x[2], label: x[1].replace(/\s*\(([^()]+)\)$/, ", $1") + " (" + x[2] + ")", nodes: ns, node: ns[0], core: !!x[4], norm: norm(x[1] + " " + x[2]), w: words(x[1]), rec: null, hay: "" };   /* "REMAP-CAP (hydrocortisone, pneumonia)" shows as "REMAP-CAP, hydrocortisone, pneumonia (2025)" */
     TRS.push(t); trById.set(t.id, t);
     if (TRPARTS.indexOf(t.node.part) < 0) TRPARTS.push(t.node.part);
     var seen = new Set();   /* each topic, and every heading above it, counts the trial once */
@@ -1743,14 +1746,14 @@ a.btn { text-decoration: none; }
   }
 
   /* ---------- trials: short cards on topic pages, and the Trial finder page (#trials, or #trials-<slug> for one section or topic) ---------- */
-  var TRK = { trial: "Trial", "meta-analysis": "Meta-analysis", study: "Observational study", guideline: "Guideline", other: "Other paper" };
+  var TRK = { trial: "Trial", "meta-analysis": "Meta-analysis", study: "Observational study", guideline: "Guideline", protocol: "Trial plan", other: "Other paper" };
   var TRR = { better: "Treatment better", "no difference": "No difference", worse: "Treatment worse", other: "Mixed or other" };
   var TRRC = { better: "better", "no difference": "same", worse: "worse", other: "other" };
   function has(o, k) { return typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k); }
   var trState = "", trWait = null;   /* trState: "" (not fetched yet), "ok" (trials.json is in), "err" (the last fetch failed) */
   function trGood(r) {
     return !!r && typeof r.journal === "string" && /^[1-9][0-9]{0,8}$/.test(String(r.pmid)) && has(TRK, r.kind) &&
-      (r.summary === null || typeof r.summary === "string") && (r.result === null || has(TRR, r.result)) &&
+      (r.summary === null || typeof r.summary === "string") && (r.result === null || has(TRR, r.result)) && (r.title == null || typeof r.title === "string") &&
       (r.n === null || (typeof r.n === "number" && r.n > 0)) && (r.doi === null || (typeof r.doi === "string" && /^10\.\d{4,9}\/\S+$/.test(r.doi)));
   }
   function trLoad() {
@@ -1782,7 +1785,8 @@ a.btn { text-decoration: none; }
     var full = trFull(t), at = full || t.node;
     var where = here === at ? "" : (full ? "Full card in " : "Topic: ") + '<a href="#' + at.slug + "/" + t.id + '">' + esc(trWhere(at)) + "</a>";
     return top + '<p class="tr-meta">' + bits.join(" · ") + "</p>" +
-      (r.summary ? '<p class="tr-sum">' + esc(r.summary) + "</p>" : '<p class="tr-sum none">Numbers not checked yet. See the paper for its results.</p>') +
+      (r.summary ? '<p class="tr-sum">' + esc(r.summary) + "</p>" : (r.title ? '<p class="tr-title"><span>Paper:</span> ' + esc(r.title) + "</p>" : "") +
+        '<p class="tr-sum none">' + (r.kind === "protocol" ? "The plan for a trial, published before its results." : "Numbers not checked yet. See the paper for its results.") + "</p>") +
       '<p class="tr-links">' + (where ? "<span>" + where + "</span>" : "") + '<a href="https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/" target="_blank" rel="noopener">PubMed</a>' +
       (r.doi ? '<a href="https://doi.org/' + esc(encodeURI(r.doi)) + '" target="_blank" rel="noopener">Journal</a>' : "") +
       (FB.mode ? '<button type="button" class="linkish" data-tr-fb="' + t.id + '">Something wrong?</button>' : "") + "</p>";
@@ -1838,7 +1842,7 @@ a.btn { text-decoration: none; }
   }
   function trFiltered() { return !!(TRF.q.trim() || TRF.sec || TRF.yr || TRF.res || TRF.kind || TRF.core); }
   function trHay(t) {
-    if (!t.hay) t.hay = norm([t.name, t.year, t.rec ? t.rec.journal : "", t.rec && t.rec.summary || "", t.rec ? TRK[t.rec.kind] : ""].join(" ")) +
+    if (!t.hay) t.hay = norm([t.name, t.year, t.rec ? t.rec.journal : "", t.rec && t.rec.summary || "", t.rec && t.rec.title || "", t.rec ? TRK[t.rec.kind] : ""].join(" ")) +
       t.nodes.map(function (n) { return n.norm + n.pathNorm; }).join(" ");
     return t.hay;
   }
@@ -1866,7 +1870,9 @@ a.btn { text-decoration: none; }
       shown < n ? "Showing the first <b>" + shown.toLocaleString() + "</b> of <b>" + n.toLocaleString() + "</b> papers" + (f ? " that match" : "") :
       "<b>" + n.toLocaleString() + "</b> " + (n === 1 ? "paper" : "papers") + (f ? (n === 1 ? " matches" : " match") : "")) +
       (f ? ' <button type="button" class="linkish" data-tr-reset>Clear the filters</button>' : "");
-    el.innerHTML = list.slice(0, shown).map(function (t) { return trCard(t, null); }).join("");
+    var cards = function (a) { return a.map(function (t) { return trCard(t, null); }).join(""); }, last = from ? el.children[from - 1] : null;
+    if (last && el.children.length === from && last.getAttribute("data-tr") === list[from - 1].id) el.insertAdjacentHTML("beforeend", cards(list.slice(from, shown)));   // Show more: add only the new cards
+    else el.innerHTML = cards(list.slice(0, shown));
     document.getElementById("tr-more").innerHTML = list.length > shown ? '<button class="more-btn" type="button" data-tr-more>Show ' + Math.min(50, list.length - shown) + " more</button>" : "";
     var first = from ? el.children[from] : null;
     if (first) { first.setAttribute("tabindex", "-1"); first.focus({ preventScroll: true }); }
@@ -1894,7 +1900,7 @@ a.btn { text-decoration: none; }
       '<label class="wide" for="tr-q">Words<input type="search" id="tr-q" value="' + esc(TRF.q) + '" placeholder="Trial name, drug or condition" autocomplete="off" spellcheck="false"></label>' +
       trSel("tr-sec", "Section", trSecOpts()) + trSel("tr-yr", "Years", trYearOpts()) +
       trSel("tr-res", "Result", trOpt("", "Any result", TRF.res) + Object.keys(TRR).map(function (k) { return trOpt(k, TRR[k], TRF.res); }).join("") + trOpt("none", "Not labeled yet", TRF.res)) +
-      trSel("tr-kind", "Kind", trOpt("", "All kinds", TRF.kind) + [["trial", "Trials"], ["meta-analysis", "Meta-analyses"], ["study", "Observational studies"], ["guideline", "Guidelines"], ["other", "Other papers"]].map(function (k) { return trOpt(k[0], k[1], TRF.kind); }).join("")) +
+      trSel("tr-kind", "Kind", trOpt("", "All kinds", TRF.kind) + [["trial", "Trials"], ["meta-analysis", "Meta-analyses"], ["study", "Observational studies"], ["guideline", "Guidelines"], ["protocol", "Trial plans"], ["other", "Other papers"]].map(function (k) { return trOpt(k[0], k[1], TRF.kind); }).join("")) +
       trSel("tr-sort", "Order", [["new", "Newest first"], ["old", "Oldest first"], ["az", "A to Z"]].map(function (k) { return trOpt(k[0], k[1], TRF.sort); }).join("")) +
       '<label class="tr-check" for="tr-core"><input type="checkbox" id="tr-core"' + (TRF.core ? " checked" : "") + ">Core trials only</label></form>" +
       '<div class="tr-count" id="tr-count" role="status">' + (trState === "ok" ? "" : "Loading the trial list…") + '</div><h2 class="sr-only">Papers</h2><div class="tr-list" id="tr-list"></div><div id="tr-more"></div>' +
