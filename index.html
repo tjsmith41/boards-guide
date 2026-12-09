@@ -1729,7 +1729,7 @@ a.tr-flag:hover { text-decoration: underline; }
       html += '<div class="blocks">' + n.kids.map(function (s) {
         return '<section class="block"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(s.t) + "</a></h2>" +
           '<p class="meta">' + plural(s.kids.length, "topic", "topics") + " · " + plural(s.count, "item", "items") + "</p>" + linkList(s.kids, true) + "</section>";
-      }).join("") + "</div>";
+      }).join("") + "</div>" + (n.trN ? chainsPanel() : "");   /* a trials part's stories go under its index, so the index comes first */
     } else if (n.depth === 1) {
       html += '<div class="blocks">' + n.kids.map(function (t) {
         var sp = splitHead(t.t);
@@ -1910,7 +1910,7 @@ a.tr-flag:hover { text-decoration: underline; }
       while (box.firstChild) h.parentNode.insertBefore(box.firstChild, end);
     });
   }
-  /* the stories, listed on the part's page and the reading page */
+  /* the stories, listed at the bottom of the part's page (under its index) and of the reading page */
   function chainsPanel() {
     if (!CHAINS.length) return "";
     return '<section class="tr-chains" aria-labelledby="tr-chains-h"><h2 id="tr-chains-h">Before and after: how practice changed</h2><ul>' + CHAINS.map(function (ch) {
@@ -1952,7 +1952,7 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   function trCta(n) {
     return '<p class="tr-cta"><a class="btn btn-trials" href="#trials' + (n.depth ? "-" + n.slug : "") + '">' + trIcon + (n.depth ? "These trials in the Trial finder" : "Open the Trial finder") + "</a><span>" + trCount(n) + "</span>" +
-      (!n.depth && READ ? '<a class="tr-read-link" href="#reading-trials">' + esc(READ.t) + "</a>" : "") + "</p>" + (!n.depth ? chainsPanel() : "");
+      (!n.depth && READ ? '<a class="tr-read-link" href="#reading-trials">' + esc(READ.t) + "</a>" : "") + "</p>";
   }
   /* bring a trial's card into view (its full card in the note, or its short card) and flash it */
   function trFlash(el) {
