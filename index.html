@@ -472,6 +472,9 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .nb-fig .fg-small { font-size: 10.5px; }
 .nb-fig .fg-mid { text-anchor: middle; }
 .nb-fig .fg-end { text-anchor: end; }
+/* under each picture in a study note: "Is this picture right?" and a button that opens Feedback on that picture */
+.sn-body .nb-fig-chk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -10px 0 18px; font-size: var(--fs-sm); line-height: 1.4; color: var(--muted); }
+.sn-body .nb-fig-chk .rv-send { padding: 4px 11px; }
 .pill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 700 0.6875rem/1.5 var(--font-body); letter-spacing: 0.04em; color: var(--o2); background: var(--o2-tint); vertical-align: 0.12em; white-space: nowrap; }
 .pill.adv { color: var(--n2o); background: var(--n2o-tint); }
 .pill.echo { color: var(--echo); background: var(--echo-tint); }
@@ -1519,6 +1522,39 @@ a.tr-flag:hover { text-decoration: underline; }
     document.querySelectorAll('[data-rv-ask="' + r.id + '"]').forEach(function (e) { e.innerHTML = rvAskInner(r); });
   }
   function pointText(r) { return "Review " + r.id + (r.d.r ? " (" + r.d.r + ")" : "") + " \u00b7 " + (r.nodes.length ? r.nodes[0].code + " " + short(r.nodes[0].t, 60) : "whole guide"); }
+  /* pictures in study notes (tj, 2026-12-10): under each one, "Is this picture right?" and a button that opens the Feedback dialog on
+     that picture. The message goes the same private way, tagged with the picture and the topic. A picture is named by its title (the
+     start of its spoken label; every figure file has one, and no two share it), and this browser remembers the pictures it sent a note
+     on in the same list as the review points, as "fig:" and the title, so a signed-in reader's list travels with the rest */
+  var figHere = null;   /* the topic page whose note shows the pictures */
+  function figOf(el) {
+    var s = el && el.matches && el.matches("figure.nb-fig") ? el.querySelector("svg") : null, l = s ? (s.getAttribute("aria-label") || "").trim() : "", i = l.indexOf(". ");
+    var t = (i > 0 ? l.slice(0, i) : l.replace(/\.$/, "")).trim();
+    return t && figHere ? { title: t, node: figHere } : null;
+  }
+  function figAskInner(f) {
+    var b = ' <button type="button" class="rv-send" data-fig-send>' + sendIcon;
+    return rvSent["fig:" + f.title] ? "<span>You sent a note on this picture.</span>" + b + "Send more</button>" : "<span>Is this picture right?</span>" + b + "Confirm or correct it</button>";
+  }
+  function figDecorate(n) {
+    figHere = n;
+    if (!FB.mode) return;
+    main.querySelectorAll("section.sn .sn-body figure.nb-fig").forEach(function (el) {
+      var f = figOf(el);
+      if (!f) return;
+      var p = document.createElement("p");
+      p.className = "nb-fig-chk";
+      p.setAttribute("data-fig-ask", f.title);
+      p.innerHTML = figAskInner(f);
+      el.parentNode.insertBefore(p, el.nextSibling);
+    });
+  }
+  function figMarkSent(f) {
+    var all = readSent();
+    all["fig:" + f.title] = nowIso(); rvSent = all; setItem(SKEY, JSON.stringify(all));
+    main.querySelectorAll(".nb-fig-chk").forEach(function (p) { if (p.getAttribute("data-fig-ask") === f.title) p.innerHTML = figAskInner(f); });
+  }
+  function figText(f) { return "Picture: " + f.title + " \u00b7 " + f.node.code + " " + short(f.node.t, 60); }
   /* one review point; d.q, d.s, d.f, d.x and d.e are HTML that build_site.py rendered from the review file */
   function rvCard(r, here) {
     var d = r.d, K = RVK[r.k];
@@ -1908,6 +1944,7 @@ a.tr-flag:hover { text-decoration: underline; }
     }
     main.innerHTML = html + prevNext(n);
     trDecorate();
+    figDecorate(n);
     bindNotes(n);
     pqCyWatch();
     if (trState !== "ok" && main.querySelector(".tr-card")) trLoad().then(trFill, trFill);
@@ -2999,6 +3036,8 @@ a.tr-flag:hover { text-decoration: underline; }
     if (m) { rvAll[m.dataset.rvMore] = true; route(true); return; }
     var sd = e.target.closest("[data-rv-send]");
     if (sd) { var sr = rvById.get(sd.getAttribute("data-rv-send")); if (sr) openFeedback(sr); return; }
+    var fs = e.target.closest("[data-fig-send]"), fp = fs ? fs.closest(".nb-fig-chk") : null, ff = fp ? figOf(fp.previousElementSibling) : null;
+    if (ff) { openFeedback({ fig: ff }); return; }
     var g = e.target.closest("[data-rv-go]");
     if (g) {
       e.preventDefault();
@@ -3025,7 +3064,7 @@ a.tr-flag:hover { text-decoration: underline; }
   })();
   var fbBtn = document.getElementById("fb-btn"), fbDlg = document.getElementById("fb-dialog"), fbForm = document.getElementById("fb-form"),
       fbText = document.getElementById("fb-text"), fbName = document.getElementById("fb-name"), fbStatus = document.getElementById("fb-status"),
-      fbSend = document.getElementById("fb-send"), fbTopic = null, fbPoint = null, fbQ = null, fbTr = null, fbTake = document.getElementById("fb-take");
+      fbSend = document.getElementById("fb-send"), fbTopic = null, fbPoint = null, fbQ = null, fbTr = null, fbFig = null, fbTake = document.getElementById("fb-take");
   fbBtn.hidden = !FB.mode;
   function pageTopic() {
     if (q.value.trim()) return null;
@@ -3039,11 +3078,12 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   function topicText(t) { return t.rot ? "Rotation: " + t.t : t.reading ? "Page: " + t.t : t.finder ? t.t : t.code + " " + short(t.t, 80); }
   function trText(t) { return (t.gl ? "Guideline " : "Trial ") + t.id + " \u00b7 " + t.label + " \u00b7 " + t.node.code + " " + short(splitHead(t.node.t)[0], 50); }
-  /* the quick answers: for a review point, or for a practice question's Something wrong? */
+  /* the quick answers: for a review point, a practice question's, trial's or guideline's Something wrong?, or a picture */
   var RVTAKES = ["Use the suggestion", "Keep the note as is", "Something else"],
       QTAKES = ["The answer looks wrong", "Two answers could be right", "It’s out of date", "The wording is unclear"],
       TRTAKES = ["A number looks wrong", "The result looks wrong", "Wrong paper or link", "It’s in the wrong topic"],
-      GLTAKES = ["A recommendation looks wrong", "There’s a newer version", "Wrong link", "It’s in the wrong topic"];
+      GLTAKES = ["A recommendation looks wrong", "There’s a newer version", "Wrong link", "It’s in the wrong topic"],
+      FIGTAKES = ["It looks right", "Something looks wrong", "The caption doesn’t match", "It’s hard to read"];
   function setTakes(list) {
     var row = fbTake.querySelector(".fb-take-row");
     if (row.getAttribute("data-takes") === list[0]) return;
@@ -3056,32 +3096,39 @@ a.tr-flag:hover { text-decoration: underline; }
     var b = e.target.closest("[data-take]");
     if (b) setTake(b.getAttribute("aria-pressed") === "true" ? "" : b.getAttribute("data-take"));
   });
-  function takeShown() { fbTake.hidden = !(fbQ || fbTr || (fbPoint && fbPoint.k !== "unrev")) || !document.getElementById("fb-about-topic").checked; }
+  function takeShown() { fbTake.hidden = !(fbQ || fbTr || fbFig || (fbPoint && fbPoint.k !== "unrev")) || !document.getElementById("fb-about-topic").checked; }
   document.querySelectorAll('input[name="fb-about"]').forEach(function (r) { r.addEventListener("change", takeShown); });
   /* point: a review point, when the dialog is opened from its Send info button, {pq: question} from a practice question's
-     Something wrong?, {tr: trial} from a trial card's Something wrong?, or {gl: guideline} from a guideline card's; otherwise the dialog is
-     about the page on screen. A guideline goes through the same steps as a trial (fbTr), told apart by its gl flag */
+     Something wrong?, {tr: trial} from a trial card's Something wrong?, {gl: guideline} from a guideline card's, or {fig: picture} from
+     the button under a picture in a note; otherwise the dialog is about the page on screen. A guideline goes through the same steps as a
+     trial (fbTr), told apart by its gl flag */
   function openFeedback(point) {
+    fbFig = point && point.fig ? point.fig : null;
     fbQ = point && point.pq ? point.pq : null;
     fbTr = point && (point.tr || point.gl) ? point.tr || point.gl : null;
-    fbPoint = !fbQ && !fbTr && point && point.id && point.d ? point : null;
-    fbTopic = fbPoint || fbQ || fbTr ? null : pageTopic();
+    fbPoint = !fbQ && !fbTr && !fbFig && point && point.id && point.d ? point : null;
+    fbTopic = fbPoint || fbQ || fbTr || fbFig ? null : pageTopic();
     if (FB.mode === "link") {
       var u = FB.url;
       if (FB.fields.topic && fbPoint) u += "?usp=pp_url&" + encodeURIComponent(FB.fields.topic) + "=" + encodeURIComponent(pointText(fbPoint));
       else if (FB.fields.topic && fbQ) u += "?usp=pp_url&" + encodeURIComponent(FB.fields.topic) + "=" + encodeURIComponent(pqText(fbQ));
       else if (FB.fields.topic && fbTr) u += "?usp=pp_url&" + encodeURIComponent(FB.fields.topic) + "=" + encodeURIComponent(trText(fbTr));
+      else if (FB.fields.topic && fbFig) u += "?usp=pp_url&" + encodeURIComponent(FB.fields.topic) + "=" + encodeURIComponent(figText(fbFig));
       else if (FB.fields.topic && fbTopic && fbTopic.depth > 0) u += "?usp=pp_url&" + encodeURIComponent(FB.fields.topic) + "=" + encodeURIComponent(topicText(fbTopic));
       window.open(u, "_blank", "noopener");
       return;
     }
     var row = document.getElementById("fb-topic-row");
-    document.getElementById("fb-title").textContent = fbQ ? "Something wrong with this question?" : fbTr ? "Something wrong with this " + (fbTr.gl ? "guideline?" : "trial?") : fbPoint ? "Send info on this point" : "Send feedback";
-    document.getElementById("fb-text-label").textContent = fbPoint || fbQ || fbTr ? "What you know" : "Your feedback";
-    fbText.placeholder = fbQ || fbTr ? "What looks wrong, and a source if you have one." : fbPoint ? "A source, a correction, or how you were taught." : "What’s unclear, missing, or worth adding?";
-    setTakes(fbQ ? QTAKES : fbTr ? (fbTr.gl ? GLTAKES : TRTAKES) : RVTAKES);
+    document.getElementById("fb-title").textContent = fbFig ? "Is this picture right?" : fbQ ? "Something wrong with this question?" : fbTr ? "Something wrong with this " + (fbTr.gl ? "guideline?" : "trial?") : fbPoint ? "Send info on this point" : "Send feedback";
+    document.getElementById("fb-text-label").textContent = fbPoint || fbQ || fbTr || fbFig ? "What you know" : "Your feedback";
+    fbText.placeholder = fbFig ? "What’s right or wrong in it, and a source if you have one." : fbQ || fbTr ? "What looks wrong, and a source if you have one." : fbPoint ? "A source, a correction, or how you were taught." : "What’s unclear, missing, or worth adding?";
+    setTakes(fbFig ? FIGTAKES : fbQ ? QTAKES : fbTr ? (fbTr.gl ? GLTAKES : TRTAKES) : RVTAKES);
     setTake("");
-    if (fbTr) {
+    if (fbFig) {
+      row.hidden = false;
+      document.getElementById("fb-topic-label").textContent = "This picture: " + fbFig.title + ", " + fbFig.node.code + " " + short(fbFig.node.t, 40);
+      document.getElementById("fb-about-topic").checked = true;
+    } else if (fbTr) {
       row.hidden = false;
       document.getElementById("fb-topic-label").textContent = (fbTr.gl ? "This guideline: " : "This trial: ") + fbTr.label + ", " + fbTr.node.code + " " + short(splitHead(fbTr.node.t)[0], 40);
       document.getElementById("fb-about-topic").checked = true;
@@ -3121,12 +3168,13 @@ a.tr-flag:hover { text-decoration: underline; }
     e.preventDefault();
     var text = fbText.value.trim();
     var aboutIt = document.getElementById("fb-about-topic").checked;
-    var onPoint = fbPoint && aboutIt ? fbPoint : null, onQ = fbQ && aboutIt ? fbQ : null, onTr = fbTr && aboutIt ? fbTr : null, take = (onPoint || onQ || onTr) && !fbTake.hidden ? takeOf() : "";
-    if (!text && !take) { fbStatus.className = "err"; fbStatus.textContent = onQ || onTr ? "Pick one of the quick answers or write a note first." : onPoint && !fbTake.hidden ? "Pick an answer or write a note first." : "Write a message first."; fbText.focus(); return; }
+    var onPoint = fbPoint && aboutIt ? fbPoint : null, onQ = fbQ && aboutIt ? fbQ : null, onTr = fbTr && aboutIt ? fbTr : null, onFig = fbFig && aboutIt ? fbFig : null;
+    var take = (onPoint || onQ || onTr || onFig) && !fbTake.hidden ? takeOf() : "";
+    if (!text && !take) { fbStatus.className = "err"; fbStatus.textContent = onQ || onTr || onFig ? "Pick one of the quick answers or write a note first." : onPoint && !fbTake.hidden ? "Pick an answer or write a note first." : "Write a message first."; fbText.focus(); return; }
     if (take) text = "[" + take + "]" + (text ? " " + text : "");
-    var topic = onPoint ? pointText(onPoint) : onQ ? pqText(onQ) : onTr ? trText(onTr) : fbTopic && fbTopic.depth > 0 && aboutIt ? topicText(fbTopic) : "";
+    var topic = onPoint ? pointText(onPoint) : onQ ? pqText(onQ) : onTr ? trText(onTr) : onFig ? figText(onFig) : fbTopic && fbTopic.depth > 0 && aboutIt ? topicText(fbTopic) : "";
     if (FB.mode === "email") {
-      var href = "mailto:" + FB.email + "?subject=" + encodeURIComponent("Boards guide feedback" + (onPoint ? ": review point " + onPoint.id : onQ ? ": question " + onQ.id : onTr ? (onTr.gl ? ": guideline " : ": trial ") + onTr.id : topic ? ": " + (fbTopic.rot ? "rotation " + fbTopic.t : fbTopic.code) : "")) +
+      var href = "mailto:" + FB.email + "?subject=" + encodeURIComponent("Boards guide feedback" + (onPoint ? ": review point " + onPoint.id : onQ ? ": question " + onQ.id : onTr ? (onTr.gl ? ": guideline " : ": trial ") + onTr.id : onFig ? ": picture " + onFig.title : topic ? ": " + (fbTopic.rot ? "rotation " + fbTopic.t : fbTopic.code) : "")) +
         "&body=" + encodeURIComponent(text + NL + NL + "About: " + (topic || "The guide in general"));
       var a = document.createElement("a");
       a.href = href; a.hidden = true;
@@ -3134,6 +3182,7 @@ a.tr-flag:hover { text-decoration: underline; }
       fbStatus.className = "ok";
       fbStatus.innerHTML = 'Your email app should open with this message. If it didn’t, email <a href="' + esc(href) + '">' + esc(FB.email) + "</a>.";
       if (onPoint) rvMarkSent(onPoint);
+      if (onFig) figMarkSent(onFig);
       return;
     }
     var name = FB.fields.name ? fbName.value.trim().slice(0, 80) : "";
@@ -3148,6 +3197,7 @@ a.tr-flag:hover { text-decoration: underline; }
       fbText.value = "";
       fbStatus.className = "ok"; fbStatus.textContent = "Sent. Thank you!";
       if (onPoint) { rvMarkSent(onPoint); setTake(""); }
+      if (onFig) { figMarkSent(onFig); setTake(""); }
       if (onQ || onTr) setTake("");
     } catch (err) {
       fbStatus.className = "err"; fbStatus.textContent = "Couldn’t send. Check your connection and try again.";
