@@ -473,8 +473,10 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .nb-fig .fg-mid { text-anchor: middle; }
 .nb-fig .fg-end { text-anchor: end; }
 /* under each picture in a study note: "Is this picture right?" and a button that opens Feedback on that picture */
-.sn-body .nb-fig-chk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -10px 0 18px; font-size: var(--fs-sm); line-height: 1.4; color: var(--muted); }
-.sn-body .nb-fig-chk .rv-send { padding: 4px 11px; }
+.sn-body .nb-fig-chk, .pq-card .nb-fig-chk, .pq-list .nb-fig-chk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -10px 0 18px; font-size: var(--fs-sm); line-height: 1.4; color: var(--muted); }
+.sn-body .nb-fig-chk .rv-send, .pq-card .nb-fig-chk .rv-send, .pq-list .nb-fig-chk .rv-send { padding: 4px 11px; }
+.pq-card .nb-fig-chk { margin: -6px 0 0; }   /* the card's 14px gap, less 6 */
+.pq-list .nb-fig-chk { margin: -22px 0 0; }   /* the picture's 18px margin and the list's 12px gap, less 22 */
 .pill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 700 0.6875rem/1.5 var(--font-body); letter-spacing: 0.04em; color: var(--o2); background: var(--o2-tint); vertical-align: 0.12em; white-space: nowrap; }
 .pill.adv { color: var(--n2o); background: var(--n2o-tint); }
 .pill.echo { color: var(--echo); background: var(--echo-tint); }
@@ -1525,16 +1527,19 @@ a.tr-flag:hover { text-decoration: underline; }
   /* pictures in study notes (tj, 2026-12-10): under each one, "Is this picture right?" and a button that opens the Feedback dialog on
      that picture. The message goes the same private way, tagged with the picture and the topic. A picture is named by its title (the
      start of its spoken label; every figure file has one, and no two share it), and this browser remembers the pictures it sent a note
-     on in the same list as the review points, as "fig:" and the title, so a signed-in reader's list travels with the rest */
+     on in the same list as the review points, as "fig:" and the title, so a signed-in reader's list travels with the rest. A practice
+     question's picture gets the line too, but only once the question is answered (its title and caption could give the answer away
+     before that); it is named by its title and the question, and remembered as "fig:q:" and the question's id (see figOfQ) */
   var figHere = null;   /* the topic page whose note shows the pictures */
   function figOf(el) {
     var s = el && el.matches && el.matches("figure.nb-fig") ? el.querySelector("svg") : null, l = s ? (s.getAttribute("aria-label") || "").trim() : "", i = l.indexOf(". ");
     var t = (i > 0 ? l.slice(0, i) : l.replace(/\.$/, "")).trim();
     return t && figHere ? { title: t, node: figHere } : null;
   }
+  function figKey(f) { return f.q ? "fig:q:" + f.q : "fig:" + f.title; }
   function figAskInner(f) {
     var b = ' <button type="button" class="rv-send" data-fig-send>' + sendIcon;
-    return rvSent["fig:" + f.title] ? "<span>You sent a note on this picture.</span>" + b + "Send more</button>" : "<span>Is this picture right?</span>" + b + "Confirm or correct it</button>";
+    return rvSent[figKey(f)] ? "<span>You sent a note on this picture.</span>" + b + "Send more</button>" : "<span>Is this picture right?</span>" + b + "Confirm or correct it</button>";
   }
   function figDecorate(n) {
     figHere = n;
@@ -1551,10 +1556,10 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   function figMarkSent(f) {
     var all = readSent();
-    all["fig:" + f.title] = nowIso(); rvSent = all; setItem(SKEY, JSON.stringify(all));
-    main.querySelectorAll(".nb-fig-chk").forEach(function (p) { if (p.getAttribute("data-fig-ask") === f.title) p.innerHTML = figAskInner(f); });
+    all[figKey(f)] = nowIso(); rvSent = all; setItem(SKEY, JSON.stringify(all));
+    main.querySelectorAll(".nb-fig-chk").forEach(function (p) { if (f.q ? p.getAttribute("data-fig-q") === f.q : p.getAttribute("data-fig-ask") === f.title) p.innerHTML = figAskInner(f); });
   }
-  function figText(f) { return "Picture: " + f.title + " \u00b7 " + f.node.code + " " + short(f.node.t, 60); }
+  function figText(f) { return "Picture: " + f.title + (f.q ? " \u00b7 question " + f.q : "") + " \u00b7 " + f.node.code + " " + short(f.node.t, 60); }
   /* one review point; d.q, d.s, d.f, d.x and d.e are HTML that build_site.py rendered from the review file */
   function rvCard(r, here) {
     var d = r.d, K = RVK[r.k];
@@ -3036,7 +3041,7 @@ a.tr-flag:hover { text-decoration: underline; }
     if (m) { rvAll[m.dataset.rvMore] = true; route(true); return; }
     var sd = e.target.closest("[data-rv-send]");
     if (sd) { var sr = rvById.get(sd.getAttribute("data-rv-send")); if (sr) openFeedback(sr); return; }
-    var fs = e.target.closest("[data-fig-send]"), fp = fs ? fs.closest(".nb-fig-chk") : null, ff = fp ? figOf(fp.previousElementSibling) : null;
+    var fs = e.target.closest("[data-fig-send]"), fp = fs ? fs.closest(".nb-fig-chk") : null, ff = !fp ? null : fp.hasAttribute("data-fig-q") ? figOfQ(fp.getAttribute("data-fig-q")) : figOf(fp.previousElementSibling);
     if (ff) { openFeedback({ fig: ff }); return; }
     var g = e.target.closest("[data-rv-go]");
     if (g) {
@@ -3126,7 +3131,7 @@ a.tr-flag:hover { text-decoration: underline; }
     setTake("");
     if (fbFig) {
       row.hidden = false;
-      document.getElementById("fb-topic-label").textContent = "This picture: " + fbFig.title + ", " + fbFig.node.code + " " + short(fbFig.node.t, 40);
+      document.getElementById("fb-topic-label").textContent = "This picture: " + fbFig.title + ", " + (fbFig.q ? "question " + fbFig.q : fbFig.node.code + " " + short(fbFig.node.t, 40));
       document.getElementById("fb-about-topic").checked = true;
     } else if (fbTr) {
       row.hidden = false;
@@ -3174,7 +3179,7 @@ a.tr-flag:hover { text-decoration: underline; }
     if (take) text = "[" + take + "]" + (text ? " " + text : "");
     var topic = onPoint ? pointText(onPoint) : onQ ? pqText(onQ) : onTr ? trText(onTr) : onFig ? figText(onFig) : fbTopic && fbTopic.depth > 0 && aboutIt ? topicText(fbTopic) : "";
     if (FB.mode === "email") {
-      var href = "mailto:" + FB.email + "?subject=" + encodeURIComponent("Boards guide feedback" + (onPoint ? ": review point " + onPoint.id : onQ ? ": question " + onQ.id : onTr ? (onTr.gl ? ": guideline " : ": trial ") + onTr.id : onFig ? ": picture " + onFig.title : topic ? ": " + (fbTopic.rot ? "rotation " + fbTopic.t : fbTopic.code) : "")) +
+      var href = "mailto:" + FB.email + "?subject=" + encodeURIComponent("Boards guide feedback" + (onPoint ? ": review point " + onPoint.id : onQ ? ": question " + onQ.id : onTr ? (onTr.gl ? ": guideline " : ": trial ") + onTr.id : onFig ? (onFig.q ? ": picture in question " + onFig.q : ": picture " + onFig.title) : topic ? ": " + (fbTopic.rot ? "rotation " + fbTopic.t : fbTopic.code) : "")) +
         "&body=" + encodeURIComponent(text + NL + NL + "About: " + (topic || "The guide in general"));
       var a = document.createElement("a");
       a.href = href; a.hidden = true;
@@ -3291,11 +3296,23 @@ a.tr-flag:hover { text-decoration: underline; }
     bad: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'
   };
   function pqDot(h) { return /[.!?…:]\s*$/.test(h.replace(/<[^>]+>/g, "")) ? h : h + "."; }
+  /* the line under a practice question's picture (shown once the question is answered): id is the question's */
+  function figOfQ(id) {
+    var e = pqIdx.get(id), q = e ? pqQ(id) : null;
+    if (!q || !q.f) return null;
+    var l = typeof q.fl === "string" ? decodeEnt(q.fl).trim() : "", i = l.indexOf(". ");
+    var t = (i > 0 ? l.slice(0, i) : l.replace(/\.$/, "")).trim();
+    return { title: t || "Picture for this question", node: e.t, q: id };
+  }
+  function figQLine(id) {
+    var f = FB.mode ? figOfQ(id) : null;
+    return f ? '<p class="nb-fig-chk" data-fig-q="' + esc(id) + '">' + figAskInner(f) + "</p>" : "";
+  }
   function pqBody(e, q, u, answered) {
     /* the picture's spoken label stays plain until the question is answered (build_site.py keeps the full one in q.fl) */
     var f = q.f && answered && typeof q.fl === "string" && q.fl ? q.f.replace(' aria-label="Picture for this question"', ' aria-label="' + q.fl + '"') : q.f;
     return '<p class="pq-stem"' + (u ? ' id="' + u + '-s"' : "") + ">" + q.s + "</p>" +
-      (f ? '<figure class="nb-fig pq-fig"><div class="nb-fig-art">' + f + "</div></figure>" : "") +
+      (f ? '<figure class="nb-fig pq-fig"><div class="nb-fig-art">' + f + "</div></figure>" + (answered ? figQLine(e.id) : "") : "") +
       (q.l ? '<p class="pq-lead"' + (u ? ' id="' + u + '-l"' : "") + ">" + q.l + "</p>" : "");
   }
   function pqCard(e, q, o) {
@@ -3361,6 +3378,8 @@ a.tr-flag:hover { text-decoration: underline; }
     });
     var svg = card.querySelector(".pq-fig svg");
     if (svg && typeof q.fl === "string" && q.fl) svg.setAttribute("aria-label", decodeEnt(q.fl));
+    var pf = card.querySelector(".pq-fig");
+    if (pf && !card.querySelector(".nb-fig-chk")) pf.insertAdjacentHTML("afterend", figQLine(c.e.id));
     card.querySelector(".pq-fb").innerHTML = pqExplain(c.e, q, pick, live);
     card.querySelector("[data-pq-submit]").hidden = true;
     card.querySelector("[data-pq-next]").hidden = false;
