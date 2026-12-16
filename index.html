@@ -40,12 +40,18 @@ img { max-width: 100%; }
   /* parts beyond the outline: ECHO (echocardiography) in a raspberry, apart from the exam, rotation, review and danger colors */
   --echo: #a01f5e;
   --echo-tint: #fbe8f1;
+  /* ULTRASOUND: the exam name echo and point-of-care ultrasound share once the ultrasound part is in a build; it wears the echo raspberry */
+  --ultrasound: var(--echo);
+  --ultrasound-tint: var(--echo-tint);
   /* ... and TRIALS (critical care and anesthesia trials) in a teal */
   --trials: #00677a;
   --trials-tint: #dcf0f3;
   /* ... and GUIDELINES (critical care and anesthesia guidelines) in an olive */
   --guidelines: #5c6b00;
   --guidelines-tint: #eef2d6;
+  /* ... and OSCE (the OSCE stations part) in the orange of a cyclopropane cylinder */
+  --osce: #a8430a;
+  --osce-tint: #fbeee4;
   --air: #f4dd7c;
   --air-ink: #14221f;
   --shadow: 0 1px 2px rgb(20 34 31 / 0.06), 0 10px 28px rgb(20 34 31 / 0.10);
@@ -86,7 +92,7 @@ img { max-width: 100%; }
   :root:not([data-theme="light"]) {
     --bg: #0d1412; --surface: #131c1a; --sunken: #1a2522; --ink: #e1eae6; --muted: #98aaa3;
     --line: #24312d; --line-strong: #364843; --o2: #55c495; --o2-tint: #15302a; --n2o: #95b4f3; --n2o-tint: #1a2541; --echo: #f29cc6; --echo-tint: #3a1a2b;
-    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10;
+    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10; --osce: #ff8f4d; --osce-tint: #3a2214;
     --air: #5f5013; --air-ink: #f7eecf; --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.4);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5); --scrim: rgb(0 0 0 / 0.6); --on-accent: #0d1412; --danger: #f19185;
     --rot: #e3b47c; --rot-tint: #3a2a17; --rot-line: #8a6a40;
@@ -98,7 +104,7 @@ img { max-width: 100%; }
 :root[data-theme="dark"] {
   --bg: #0d1412; --surface: #131c1a; --sunken: #1a2522; --ink: #e1eae6; --muted: #98aaa3;
   --line: #24312d; --line-strong: #364843; --o2: #55c495; --o2-tint: #15302a; --n2o: #95b4f3; --n2o-tint: #1a2541; --echo: #f29cc6; --echo-tint: #3a1a2b;
-    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10;
+    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10; --osce: #ff8f4d; --osce-tint: #3a2214;
   --air: #5f5013; --air-ink: #f7eecf; --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.4);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5); --scrim: rgb(0 0 0 / 0.6); --on-accent: #0d1412; --danger: #f19185;
   --rot: #e3b47c; --rot-tint: #3a2a17; --rot-line: #8a6a40;
@@ -200,18 +206,20 @@ main { min-width: 0; max-width: 760px; padding-block: 30px 72px; }
 .side-row a:hover { background: var(--sunken); }
 .side-row a[aria-current="page"], .side-part-head[aria-current="page"] { background: var(--o2-tint); color: var(--o2); font-weight: 700; }
 .side-part[data-exam="ADVANCED"] a[aria-current="page"] { background: var(--n2o-tint); color: var(--n2o); }
-.side-part[data-exam="ECHO"] a[aria-current="page"] { background: var(--echo-tint); color: var(--echo); }
+.side-part[data-exam="ECHO"] a[aria-current="page"], .side-part[data-exam="ULTRASOUND"] a[aria-current="page"] { background: var(--echo-tint); color: var(--echo); }
 .side-part[data-exam="TRIALS"] a[aria-current="page"] { background: var(--trials-tint); color: var(--trials); }
 .side-part[data-exam="GUIDELINES"] a[aria-current="page"] { background: var(--guidelines-tint); color: var(--guidelines); }
+.side-part[data-exam="OSCE"] a[aria-current="page"] { background: var(--osce-tint); color: var(--osce); }
 .side-row a[aria-current="page"] .mk { color: inherit; }
 
 /* ---------- badges, crumbs, headings ---------- */
 .badge { display: inline-flex; align-items: center; flex: none; font: 500 0.6875rem/1 var(--font-mono); letter-spacing: 0.08em; padding: 4px 7px 3px; border-radius: 4px; text-transform: uppercase; }
 .b-basic { color: var(--o2); background: var(--o2-tint); }
 .b-adv { color: var(--n2o); background: var(--n2o-tint); }
-.b-echo { color: var(--echo); background: var(--echo-tint); }
+.b-echo, .b-ultrasound { color: var(--echo); background: var(--echo-tint); }
 .b-trials { color: var(--trials); background: var(--trials-tint); }
 .b-guidelines { color: var(--guidelines); background: var(--guidelines-tint); }
+.b-osce { color: var(--osce); background: var(--osce-tint); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: var(--fs-sm); color: var(--muted); margin-bottom: 16px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -347,9 +355,10 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .notes-foot a:hover { color: var(--ink); }
 .side-row a.has-note::after { content: ""; flex: none; width: 7px; height: 7px; margin: 5px 0 0 auto; border-radius: 50%; background: var(--o2); }
 .side-part[data-exam="ADVANCED"] .side-row a.has-note::after { background: var(--n2o); }
-.side-part[data-exam="ECHO"] .side-row a.has-note::after { background: var(--echo); }
+.side-part[data-exam="ECHO"] .side-row a.has-note::after, .side-part[data-exam="ULTRASOUND"] .side-row a.has-note::after { background: var(--echo); }
 .side-part[data-exam="TRIALS"] .side-row a.has-note::after { background: var(--trials); }
 .side-part[data-exam="GUIDELINES"] .side-row a.has-note::after { background: var(--guidelines); }
+.side-part[data-exam="OSCE"] .side-row a.has-note::after { background: var(--osce); }
 .ai-note { width: fit-content; max-width: 65ch; margin: 14px 0 0; padding: 8px 14px; border-radius: 8px; background: var(--air); color: var(--air-ink); font-size: var(--fs-ui); line-height: 1.45; }
 .tip { margin: 12px 0 0; font-size: var(--fs-ui); color: var(--muted); max-width: 65ch; }
 .tip.crowd strong { color: var(--ink); }
@@ -412,18 +421,20 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .sn-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 12px; }
 .sn-head h2 { font: 700 var(--fs-xs)/1.4 var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--o2); margin: 0; }
 .sn.adv .sn-head h2 { color: var(--n2o); }
-.sn.echo .sn-head h2 { color: var(--echo); }
+.sn.echo .sn-head h2, .sn.ultrasound .sn-head h2 { color: var(--echo); }
 .sn.trials .sn-head h2 { color: var(--trials); }
 .sn.guidelines .sn-head h2 { color: var(--guidelines); }
+.sn.osce .sn-head h2 { color: var(--osce); }
 .sn-meta { font-size: var(--fs-xs); color: var(--muted); }
 .b-draft { color: var(--air-ink); background: var(--air); }
 .sn-body { font-size: var(--fs-body); line-height: 1.6; max-width: 70ch; overflow-wrap: break-word; }
 .sn-body p { margin: 0 0 12px; }
 .sn-body .nb-bl { margin-bottom: 18px; padding: 12px 15px; border-left: 4px solid var(--o2); border-radius: 0 8px 8px 0; background: var(--o2-tint); font-size: 1.0625rem; line-height: 1.55; }
 .sn.adv .nb-bl { border-left-color: var(--n2o); background: var(--n2o-tint); }
-.sn.echo .nb-bl { border-left-color: var(--echo); background: var(--echo-tint); }
+.sn.echo .nb-bl, .sn.ultrasound .nb-bl { border-left-color: var(--echo); background: var(--echo-tint); }
 .sn.trials .nb-bl { border-left-color: var(--trials); background: var(--trials-tint); }
 .sn.guidelines .nb-bl { border-left-color: var(--guidelines); background: var(--guidelines-tint); }
+.sn.osce .nb-bl { border-left-color: var(--osce); background: var(--osce-tint); }
 .sn-body .nb-h { font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; margin: 24px 0 8px; }
 .sn-body .nb-h .nb-cite { font: 400 var(--fs-sm)/1.4 var(--font-body); color: var(--muted); }
 .sn-body .nb-h4 { font-size: var(--fs-body); font-weight: 700; margin: 18px 0 6px; }
@@ -450,9 +461,14 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 /* figures: inline SVG from notes/figures, drawn only with the fg- classes below (build_site.py checks), so every figure follows the theme; the accent is the exam color */
 .nb-fig { margin: 8px 0 18px; --fg-accent: var(--o2); }
 .sn.adv .nb-fig { --fg-accent: var(--n2o); }
-.sn.echo .nb-fig { --fg-accent: var(--echo); }
+.sn.echo .nb-fig, .sn.ultrasound .nb-fig { --fg-accent: var(--echo); }
 .sn.trials .nb-fig { --fg-accent: var(--trials); }
 .sn.guidelines .nb-fig { --fg-accent: var(--guidelines); }
+.sn.osce .nb-fig { --fg-accent: var(--osce); }
+.sn .nb-media { --fg-accent: var(--o2); }
+.sn.adv .nb-media { --fg-accent: var(--n2o); }
+.sn.echo .nb-media, .sn.ultrasound .nb-media { --fg-accent: var(--echo); }
+.sn.osce .nb-media { --fg-accent: var(--osce); }
 .nb-fig-art { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .nb-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; fill: none; stroke: none; font-family: var(--font-body); font-size: 12px; }
 .nb-fig svg * { vector-effect: non-scaling-stroke; }
@@ -472,6 +488,28 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .nb-fig .fg-small { font-size: 10.5px; }
 .nb-fig .fg-mid { text-anchor: middle; }
 .nb-fig .fg-end { text-anchor: end; }
+/* labels and moving parts: Hide labels hides every fg-lbl at once and nothing else moves; a moving part (g.fg-anim) shows only its first
+   frame until the reader presses Play, then the page shows one frame at a time (the frame on screen carries .on) */
+.nb-fig .fg-lbl { pointer-events: none; }
+.nb-fig.lbl-off .fg-lbl { visibility: hidden; }
+.nb-fig .fg-frame { display: none; }
+.nb-fig .fg-anim > .fg-frame:first-child { display: inline; }
+.nb-fig .fg-anim[data-f] > .fg-frame:first-child { display: none; }
+.nb-fig .fg-anim > .fg-frame.on { display: inline; }
+.nb-fig-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.nb-fig-tools .btn { padding: 5px 13px; }
+.nb-fig-tools .btn[data-on] { border-color: var(--fg-accent); color: var(--fg-accent); }
+.nb-fig-tools svg { flex: none; }
+/* a real image or clip: closed until opened, and its file loads only then */
+.nb-media { max-width: 70ch; box-sizing: border-box; margin: 8px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.nb-media > summary { padding: 9px 12px; cursor: pointer; font-size: var(--fs-sm); line-height: 1.45; }
+.nb-media > summary:hover { background: var(--sunken); border-radius: 8px; }
+.nb-media-k { font-weight: 700; color: var(--fg-accent); }
+.nb-media[open] > summary { margin-bottom: 8px; }
+.nb-media-art { padding: 0 12px; }
+.nb-media-art img, .nb-media-art video { display: block; max-width: 100%; max-height: 70vh; height: auto; margin: 0 auto; border-radius: 4px; background: #000; }
+.sn-body .nb-media-credit { margin: 8px 12px 10px; font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
+.sn-body .nb-media-credit a { color: inherit; }
 /* under each picture in a study note: "Is this picture right?" and a button that opens Feedback on that picture */
 .sn-body .nb-fig-chk, .pq-card .nb-fig-chk, .pq-list .nb-fig-chk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -10px 0 18px; font-size: var(--fs-sm); line-height: 1.4; color: var(--muted); }
 .sn-body .nb-fig-chk .rv-send, .pq-card .nb-fig-chk .rv-send, .pq-list .nb-fig-chk .rv-send { padding: 4px 11px; }
@@ -479,9 +517,10 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .pq-list .nb-fig-chk { margin: -22px 0 0; }   /* the picture's 18px margin and the list's 12px gap, less 22 */
 .pill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 700 0.6875rem/1.5 var(--font-body); letter-spacing: 0.04em; color: var(--o2); background: var(--o2-tint); vertical-align: 0.12em; white-space: nowrap; }
 .pill.adv { color: var(--n2o); background: var(--n2o-tint); }
-.pill.echo { color: var(--echo); background: var(--echo-tint); }
+.pill.echo, .pill.ultrasound { color: var(--echo); background: var(--echo-tint); }
 .pill.trials { color: var(--trials); background: var(--trials-tint); }
 .pill.guidelines { color: var(--guidelines); background: var(--guidelines-tint); }
+.pill.osce { color: var(--osce); background: var(--osce-tint); }
 .ol-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .ol-link:hover { text-decoration-color: currentColor; }
 .ol-bl { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
@@ -516,13 +555,15 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .side-part.rot-also { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .rot-also-head:hover { background: none; }
 .rot-also li[data-exam="ADVANCED"] a[aria-current="page"] { background: var(--n2o-tint); color: var(--n2o); }
-.rot-also li[data-exam="ECHO"] a[aria-current="page"] { background: var(--echo-tint); color: var(--echo); }
+.rot-also li[data-exam="ECHO"] a[aria-current="page"], .rot-also li[data-exam="ULTRASOUND"] a[aria-current="page"] { background: var(--echo-tint); color: var(--echo); }
 .rot-also li[data-exam="TRIALS"] a[aria-current="page"] { background: var(--trials-tint); color: var(--trials); }
 .rot-also li[data-exam="GUIDELINES"] a[aria-current="page"] { background: var(--guidelines-tint); color: var(--guidelines); }
+.rot-also li[data-exam="OSCE"] a[aria-current="page"] { background: var(--osce-tint); color: var(--osce); }
 .rot-also li[data-exam="ADVANCED"] .side-row a.has-note::after { background: var(--n2o); }
-.rot-also li[data-exam="ECHO"] .side-row a.has-note::after { background: var(--echo); }
+.rot-also li[data-exam="ECHO"] .side-row a.has-note::after, .rot-also li[data-exam="ULTRASOUND"] .side-row a.has-note::after { background: var(--echo); }
 .rot-also li[data-exam="TRIALS"] .side-row a.has-note::after { background: var(--trials); }
 .rot-also li[data-exam="GUIDELINES"] .side-row a.has-note::after { background: var(--guidelines); }
+.rot-also li[data-exam="OSCE"] .side-row a.has-note::after { background: var(--osce); }
 .rot-empty { margin: 10px 8px 0; font-size: var(--fs-sm); color: var(--muted); }
 .rot-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--rot); font-weight: 700; text-decoration: none; }
 .rot-tag:hover { text-decoration: underline; text-underline-offset: 2px; }
@@ -659,7 +700,7 @@ span.rv-code { color: var(--muted); }
 .pq-bar span { display: block; height: 100%; border-radius: inherit; background: var(--o2); }
 .pq-card { --acc: var(--o2); --acc-tint: var(--o2-tint); display: grid; gap: 14px; max-width: 70ch; padding: 18px 18px 16px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .pq-card.adv { --acc: var(--n2o); --acc-tint: var(--n2o-tint); }
-.pq-card.echo { --acc: var(--echo); --acc-tint: var(--echo-tint); }
+.pq-card.echo, .pq-card.ultrasound { --acc: var(--echo); --acc-tint: var(--echo-tint); }
 .pq-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-sm); color: var(--muted); }
 .pq-stem, .pq-lead { margin: 0; font-size: var(--fs-body); line-height: 1.6; overflow-wrap: break-word; }
 .pq-lead { font-weight: 700; }
@@ -733,11 +774,11 @@ a.btn { text-decoration: none; }
 .pq-clear { margin: 16px 0 0; font-size: var(--fs-sm); color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .pq-cy { margin-top: 22px; padding: 14px 16px 16px; border: 1.5px solid var(--o2); border-radius: var(--radius); background: var(--surface); scroll-margin-top: calc(var(--hdr) + 16px); }
 .pq-cy.adv { border-color: var(--n2o); }
-.pq-cy.echo { border-color: var(--echo); }
+.pq-cy.echo, .pq-cy.ultrasound { border-color: var(--echo); }
 .pq-cy-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
 .pq-cy-head h2 { margin: 0; font: 700 var(--fs-xs)/1.4 var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--o2); }
 .pq-cy.adv .pq-cy-head h2 { color: var(--n2o); }
-.pq-cy.echo .pq-cy-head h2 { color: var(--echo); }
+.pq-cy.echo .pq-cy-head h2, .pq-cy.ultrasound .pq-cy-head h2 { color: var(--echo); }
 .pq-cy-n { font-size: var(--fs-xs); color: var(--muted); }
 .pq-cy .pq-card { padding: 0; border: 0; box-shadow: none; background: none; }
 .pq-cy-intro { margin: 0 0 12px; font-size: var(--fs-ui); line-height: 1.5; color: var(--muted); max-width: 65ch; }
@@ -981,6 +1022,7 @@ a.tr-flag:hover { text-decoration: underline; }
 .tg-box li .tg-n { font-size: var(--fs-xs); color: var(--muted); }
 .tg-box .tg-t a { color: var(--trials); }
 .tg-box .tg-g a { color: var(--guidelines); }
+.tg-box .tg-s a { color: var(--echo); }
 .tg-box .badge { flex: none; }
 .tg-grp + .tg-grp { margin-top: 14px; }
 .tg-grp h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 6px; font: 700 var(--fs-ui)/1.45 var(--font-body); color: var(--ink); }
@@ -994,6 +1036,20 @@ a.tr-flag:hover { text-decoration: underline; }
 .gl-form .tr-check input { accent-color: var(--guidelines); }
 .gl-cta .btn svg, .tr-cta .btn svg { flex: none; }
 .res-short { font-weight: 400; color: var(--muted); }
+/* ---------- the OSCE stations part (exam name OSCE): the notice on each of its pages, the menu row and link of the page that opens it
+   (How the OSCE works), the "On the OSCE" box on the pages its pages name, and the feedback box's line on its pages. Year tags
+   ({from 2027} in a note) show in any part as a small label ---------- */
+.osce-disc { max-width: 70ch; margin: 14px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--osce-tint); font-size: var(--fs-sm); line-height: 1.5; }
+.side-part[data-exam="OSCE"] .side-intro { color: var(--osce); }
+.intro-go { font-weight: 700; }
+.intro-go.osce { color: var(--osce); }
+.intro-link { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: var(--fs-ui); }
+.intro-link svg { flex: none; }
+.intro-link.osce a { color: var(--osce); font-weight: 700; }
+.tg-box .tg-o a { color: var(--osce); }
+.fb-osce { margin: -8px 0 16px; padding: 8px 10px; border-radius: 8px; background: var(--osce-tint); font-size: var(--fs-sm); line-height: 1.45; }
+.yt { display: inline-block; margin: 0 1px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--sunken); color: var(--ink);
+  font: 700 0.6875rem/1.6 var(--font-body); letter-spacing: 0.02em; white-space: nowrap; vertical-align: 1px; }
 /* ---------- account: optional sign-in (shown only when config.json has a Firebase project) ---------- */
 .acct-btn.in svg { color: var(--o2); }
 .acct-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--surface); background: var(--muted); }
@@ -1128,6 +1184,7 @@ a.tr-flag:hover { text-decoration: underline; }
       </button>
     </div>
     <p class="dlg-sub" id="fb-sub">Sent privately.</p>
+    <p class="fb-osce" id="fb-osce" hidden>Please don’t send anything you remember from a real OSCE, such as its cases or what was asked.</p>
     <fieldset class="fb-about">
       <legend>About</legend>
       <label id="fb-topic-row"><input type="radio" name="fb-about" id="fb-about-topic" value="topic" checked><span id="fb-topic-label">This topic</span></label>
@@ -1176,8 +1233,15 @@ a.tr-flag:hover { text-decoration: underline; }
   var XPARTS = [];
   RAW.forEach(function (a) {
     var x = a[4], code = String(a[0]).replace(/[.()]/g, "");
-    if (x && typeof x.x === "string" && /^[A-Z]{2,12}$/.test(x.x) && !EXAM[code]) { EXAM[code] = x.x; XPARTS.push({ code: code, exam: x.x, about: typeof x.a === "string" ? x.a : "" }); }
+    if (x && typeof x.x === "string" && /^[A-Z]{2,12}$/.test(x.x) && !EXAM[code]) {
+      EXAM[code] = x.x; XPARTS.push({ code: code, exam: x.x, about: typeof x.a === "string" ? x.a : "", own: typeof x.o === "string" && /^[A-Z]{2,12}$/.test(x.o) ? x.o : x.x });
+    }
   });
+  /* a part shown under another part's exam name (ECHO under ULTRASOUND, once the ultrasound part is in the page): a filter or practice
+     choice saved under its own name, in this browser or in a signed-in reader's account, means the shared one */
+  var XALIAS = {};
+  XPARTS.forEach(function (p) { if (p.own !== p.exam && !XPARTS.some(function (o) { return o.exam === p.own; })) XALIAS[p.own] = p.exam; });
+  function exAlias(v) { return typeof v === "string" && Object.prototype.hasOwnProperty.call(XALIAS, v) ? XALIAS[v] : v; }
   var XEXAMS = XPARTS.map(function (p) { return p.exam; }).filter(function (x, i, all) { return all.indexOf(x) === i; });   /* two parts may share one (TRIALS: both trials parts) */
   /* the class that gives a block its exam color: none for BASIC (the default green), adv for ADVANCED, the lowercased name for an extra part */
   function xc(exam) { return exam === "ADVANCED" ? " adv" : XEXAMS.indexOf(exam) >= 0 ? " " + exam.toLowerCase() : ""; }
@@ -1188,6 +1252,9 @@ a.tr-flag:hover { text-decoration: underline; }
   function words(s) { return base(s).replace(/[^a-z0-9]+/g, " ").trim(); }
   /* index text: words split at punctuation, plus a copy with hyphens joined ("non depolarizing" and "nondepolarizing") */
   function norm(s) { return " " + words(s) + " " + base(s).replace(/[-‐‑]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " "; }
+  /* titles kept whole: an outline title splits at ": " into a heading and a lead ("Heart: Chambers, Valves ..."), but the OSCE stations
+     part's titles are short and read as one ("Station Guide: Monitors"), so they never split */
+  var WHOLE = new Set();
   function build(arr, parent, depth) {
     return arr.map(function (a) {
       var key = a[0].replace(/[.()]/g, "");
@@ -1196,8 +1263,15 @@ a.tr-flag:hover { text-decoration: underline; }
       n.slug = n.code.toLowerCase().replace(/\./g, "-");
       n.part = parent ? parent.part : n;
       n.exam = EXAM[n.part.code];
+      if (n.exam === "OSCE") WHOLE.add(n.t);
       n.extra = parent ? parent.extra : !!a[4];   /* in a part beyond the outline: no outline page numbers */
       if (!parent && a[4] && typeof a[4].a === "string") n.about = a[4].a;
+      /* a part's source labels by code (shown at the top of a page and the pages under it), and the page that opens the part (OSCE.H
+         How the OSCE works): its own menu row under the part's head, a link on the part page, no letter */
+      if (!parent && a[4] && a[4].l && typeof a[4].l === "object") n.labels = a[4].l;
+      if (!parent && a[4] && typeof a[4].h === "string") n.introCode = a[4].h;
+      n.src = n.part.labels && typeof n.part.labels[n.code] === "string" ? n.part.labels[n.code] : "";
+      n.intro = depth === 1 && n.part.introCode === n.code && !(a[3] && a[3].length);
       n.norm = norm(n.t);
       n.pathNorm = parent ? parent.pathNorm + " " + parent.norm : "";
       nodes.push(n); bySlug.set(n.slug, n);
@@ -1296,7 +1370,7 @@ a.tr-flag:hover { text-decoration: underline; }
   var $ = function (s) { return document.querySelector(s); };
   var main = $("#main"), status = $("#status"), q = $("#q"), side = $("#sidebar"), scrim = $("#scrim"), menuBtn = $("#menu-btn"), treeEl = $("#tree");
   var filter = "all";
-  try { var saved = localStorage.getItem("exam-filter"); if (saved === "BASIC" || saved === "ADVANCED" || XEXAMS.indexOf(saved) >= 0) filter = saved; } catch (e) {}
+  try { var saved = exAlias(localStorage.getItem("exam-filter")); if (saved === "BASIC" || saved === "ADVANCED" || XEXAMS.indexOf(saved) >= 0) filter = saved; } catch (e) {}
   (function () {   /* an Exam filter choice for each part beyond the outline */
     var seg = document.querySelector('.seg[aria-labelledby="exam-label"]');
     if (!seg || !XEXAMS.length) return;
@@ -1461,6 +1535,18 @@ a.tr-flag:hover { text-decoration: underline; }
     var n = byCode.get(c), l = Array.isArray(TNDATA.x[c]) ? TNDATA.x[c].map(function (k) { return byCode.get(k); }).filter(function (k) { return k && k.extra && k !== n; }) : [];
     if (n && l.length) tgFrom.set(n, l);
   });
+  /* the "Scan pages" box: on a topic outside the ultrasound part, the scan pages whose Related lines link to it (from the notes, at every build) */
+  var scFrom = new Map();
+  if (TNDATA.s && typeof TNDATA.s === "object") Object.keys(TNDATA.s).forEach(function (c) {
+    var n = byCode.get(c), l = Array.isArray(TNDATA.s[c]) ? TNDATA.s[c].map(function (k) { return byCode.get(k); }).filter(function (k) { return k && k.extra && k !== n && k.part !== (n && n.part); }) : [];
+    if (n && l.length) scFrom.set(n, l);
+  });
+  /* the "On the OSCE" box: on a page outside the OSCE stations part, the OSCE pages that name it (from the notes, at every build) */
+  var osFrom = new Map();
+  if (TNDATA.o && typeof TNDATA.o === "object") Object.keys(TNDATA.o).forEach(function (c) {
+    var n = byCode.get(c), l = Array.isArray(TNDATA.o[c]) ? TNDATA.o[c].map(function (k) { return byCode.get(k); }).filter(function (k) { return k && k.exam === "OSCE" && k !== n && k.part !== (n && n.part); }) : [];
+    if (n && l.length) osFrom.set(n, l);
+  });
   var glIcon = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.75h6.5l3.5 3.5v11h-10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10.25l1.6 1.6 3-3.2M8 14.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function glPartN(p) { return GLS.filter(function (g) { return g.nodes.some(function (n) { return n.part === p; }); }).length; }
   function glFinderRow(p) {
@@ -1559,6 +1645,93 @@ a.tr-flag:hover { text-decoration: underline; }
     all[figKey(f)] = nowIso(); rvSent = all; setItem(SKEY, JSON.stringify(all));
     main.querySelectorAll(".nb-fig-chk").forEach(function (p) { if (f.q ? p.getAttribute("data-fig-q") === f.q : p.getAttribute("data-fig-ask") === f.title) p.innerHTML = figAskInner(f); });
   }
+  /* ---------- labels and moving parts in the notes' drawings. A drawing with labels (class fg-lbl) gets a Hide labels button, so a reader can
+     name the structures and then check; one with a moving part (a g.fg-anim of frames) gets a Play button. Nothing moves by itself: the
+     first frame shows as an ordinary picture until Play (which works on a tap even when the reader has asked for less motion), the frames
+     then follow at 10 a second, round and round, Pause keeps the frame on screen, and a drawing scrolled out of view stops until it is back.
+     Question pictures get no buttons. ---------- */
+  var FIG_FPS = 10, figRuns = [], figSeen = null;
+  var figPlayIcon = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6l8-4.8z" fill="currentColor"/></svg>';
+  var figPauseIcon = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.2 2.2h2.6v9.6H3.2zM8.2 2.2h2.6v9.6H8.2z" fill="currentColor"/></svg>';
+  function figStopAll() {
+    figRuns.forEach(function (r) { if (r.timer) clearInterval(r.timer); r.timer = null; });
+    figRuns = [];
+    if (figSeen) { figSeen.disconnect(); figSeen = null; }
+  }
+  function figTools() {
+    figStopAll();
+    main.querySelectorAll("section.sn .sn-body figure.nb-fig:not(.pq-fig)").forEach(function (el) {
+      var art = el.querySelector(".nb-fig-art"), svg = art ? art.querySelector("svg") : null;
+      if (!svg) return;
+      var lbl = !!svg.querySelector(".fg-lbl"), groups = Array.prototype.slice.call(svg.querySelectorAll(".fg-anim"));
+      if (!lbl && !groups.length) return;
+      var l = (svg.getAttribute("aria-label") || "").trim(), i = l.indexOf(". "), t = (i > 0 ? l.slice(0, i) : l.replace(/\.$/, "")).trim();
+      var bar = document.createElement("div");
+      bar.className = "nb-fig-tools";
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", "Picture: " + t);
+      bar.innerHTML = (groups.length ? '<button type="button" class="btn" data-fig-play>' + figPlayIcon + "<span>Play</span></button>" : "") +
+        (lbl ? '<button type="button" class="btn" data-fig-lbl><span>Hide labels</span></button>' : "");
+      art.parentNode.insertBefore(bar, art.nextSibling);
+      if (groups.length) figRuns.push({ el: el, btn: bar.querySelector("[data-fig-play]"), groups: groups, frames: groups.map(function (g) {
+        return Array.prototype.filter.call(g.children, function (c) { return c.classList.contains("fg-frame"); });
+      }), i: 0, playing: false, inView: true, timer: null });
+    });
+    if (figRuns.length && "IntersectionObserver" in window) {
+      figSeen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var r = figRun(e.target);
+          if (r) { r.inView = e.isIntersecting; figTick(r); }
+        });
+      });
+      figRuns.forEach(function (r) { figSeen.observe(r.el); });
+    }
+  }
+  function figRun(el) { for (var i = 0; i < figRuns.length; i++) if (figRuns[i].el === el) return figRuns[i]; return null; }
+  function figShow(r) {
+    r.groups.forEach(function (g, gi) {
+      var fr = r.frames[gi], k = r.i % fr.length;
+      fr.forEach(function (f, j) { f.classList.toggle("on", j === k); });
+      g.setAttribute("data-f", String(k));
+    });
+  }
+  function figTick(r) {   /* runs the timer only while the drawing plays and is on screen */
+    var want = r.playing && r.inView && r.el.isConnected;
+    if (want && !r.timer) r.timer = setInterval(function () {
+      if (!r.el.isConnected) { clearInterval(r.timer); r.timer = null; return; }
+      r.i++; figShow(r);
+    }, 1000 / FIG_FPS);
+    else if (!want && r.timer) { clearInterval(r.timer); r.timer = null; }
+  }
+  main.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-fig-play], [data-fig-lbl]"), el = b ? b.closest("figure.nb-fig") : null;
+    if (!el) return;
+    if (b.hasAttribute("data-fig-lbl")) {
+      var off = el.classList.toggle("lbl-off");
+      b.querySelector("span").textContent = off ? "Show labels" : "Hide labels";
+      if (off) b.setAttribute("data-on", ""); else b.removeAttribute("data-on");
+      return;
+    }
+    var r = figRun(el);
+    if (!r) return;
+    r.playing = !r.playing;
+    b.innerHTML = r.playing ? figPauseIcon + "<span>Pause</span>" : figPlayIcon + "<span>Play</span>";
+    if (r.playing) { b.setAttribute("data-on", ""); r.i++; figShow(r); } else b.removeAttribute("data-on");
+    figTick(r);
+  });
+  /* a real image or clip: its file loads only when the reader opens its box (a closed clip stops) */
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d || !d.matches || !d.matches("details.nb-media")) return;
+    var box = d.querySelector(".nb-media-art"), src = d.getAttribute("data-media") || "", v = box ? box.querySelector("video") : null;
+    if (!d.open) { if (v) v.pause(); return; }
+    if (!box || box.firstChild || !/^media\/[a-z0-9-]+-[0-9a-f]{10}\.(?:jpg|jpeg|png|webp|mp4|webm)$/.test(src)) return;
+    var clip = d.getAttribute("data-kind") === "video", m = document.createElement(clip ? "video" : "img");
+    if (clip) { m.controls = true; m.loop = true; m.playsInline = true; m.preload = "metadata"; m.setAttribute("aria-label", d.getAttribute("data-alt") || ""); }
+    else { m.alt = d.getAttribute("data-alt") || ""; m.decoding = "async"; }
+    m.src = src;
+    box.appendChild(m);
+  }, true);
   function figText(f) { return "Picture: " + f.title + (f.q ? " \u00b7 question " + f.q : "") + " \u00b7 " + f.node.code + " " + short(f.node.t, 60); }
   /* one review point; d.q, d.s, d.f, d.x and d.e are HTML that build_site.py rendered from the review file */
   function rvCard(r, here) {
@@ -1655,7 +1828,7 @@ a.tr-flag:hover { text-decoration: underline; }
     return out + esc(text.slice(last));
   }
   function splitHead(t) {
-    var i = t.indexOf(": ");
+    var i = WHOLE.has(t) ? -1 : t.indexOf(": ");
     return (i > 0 && i <= 70) ? [t.slice(0, i), t.slice(i + 2)] : [t, null];
   }
   function fmt(t, re) {
@@ -1670,15 +1843,27 @@ a.tr-flag:hover { text-decoration: underline; }
     return s.slice(0, cut > 20 ? cut : max).replace(/[,;:]$/, "") + "…";
   }
   function badge(n) { return '<span class="badge ' + (n.exam === "BASIC" ? "b-basic" : n.exam === "ADVANCED" ? "b-adv" : "b-" + String(n.exam).toLowerCase()) + '">' + n.exam + "</span>"; }
-  function pages(n) { return !n.p0 ? "Beyond the ABA outline" : n.p0 === n.p1 ? "Outline p. " + n.p0 : "Outline pp. " + n.p0 + "–" + n.p1; }
+  function pages(n) { return !n.p0 ? srcLabel(n) : n.p0 === n.p1 ? "Outline p. " + n.p0 : "Outline pp. " + n.p0 + "–" + n.p1; }
+  /* where a page beyond the outline comes from: the nearest source label its part gives (a page, or a page above it), else the part's own */
+  function srcLabel(n) {
+    for (var x = n; x; x = x.parent) if (x.src) return x.src;
+    return n.exam === "OSCE" ? "From the ABA’s OSCE content outline" : "Beyond the ABA outline";
+  }
   function plural(k, one, many) { return k.toLocaleString() + " " + (k === 1 ? one : many); }
   function ancestorAt(n, d) { while (n.depth > d) n = n.parent; return n; }
-  function label(n) { return n.depth === 0 ? n.t.replace(/ in Anesthesiology$/, "") : n.m + " " + short(n.t); }
+  function label(n) { return n.depth === 0 ? n.t.replace(/ in Anesthesiology$/, "") : n.intro ? short(n.t) : n.m + " " + short(n.t); }
   function visiblePart(p) { return filter === "all" || p.exam === filter; }
 
   /* ---------- sidebar ---------- */
   var chevron = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function notIntro(k) { return !k.intro; }
+  /* the page that opens a part (OSCE.H How the OSCE works): a row of its own under the part's head, with a book icon, in place of a lettered row */
+  function introRow(p) {
+    var k = p.kids.filter(function (x) { return x.intro; })[0];
+    return k ? '<a class="side-finder side-intro" href="#' + k.slug + '" data-slug="' + k.slug + '">' + rdIcon + "<span>" + esc(k.t) + "</span></a>" : "";
+  }
   function sideList(kids, depth) {
+    kids = kids.filter(notIntro);
     if (!kids.length || depth > 3) return "";
     return '<ul class="side-ul d' + depth + '"' + (depth >= 3 ? " hidden" : "") + ">" + kids.map(function (k) {
       var has = depth < 3 && k.kids.length > 0;
@@ -1690,7 +1875,7 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   var fullTree = tree.map(function (p) {
     return '<section class="side-part" data-exam="' + p.exam + '"><a class="side-part-head" href="#' + p.slug + '" data-slug="' + p.slug + '">' + badge(p) +
-      "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + sideList(p.kids, 1) + "</section>";
+      "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + introRow(p) + sideList(p.kids, 1) + "</section>";
   }).join("");
   /* context to put before a start section's name when the outline's own title is generic ("Clinical Science") or repeats ("Brain" under both Physiology and Anatomy) */
   var GENERIC = /^(Physiology|Anatomy|Pharmacology|Biochemistry|Clinical Sciences?|Treatment|Pathophysiology|General Concepts|Definitions)$/;
@@ -1718,7 +1903,7 @@ a.tr-flag:hover { text-decoration: underline; }
       tree.map(function (p) {
         var ss = r.start.filter(function (s) { return s.part === p; });
         return ss.length ? '<section class="side-part" data-exam="' + p.exam + '"><a class="side-part-head" href="#' + p.slug + '" data-slug="' + p.slug + '">' + badge(p) +
-          "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + '<ul class="side-ul d1">' + ss.map(function (s) { return rotRow(s, 1, open, r); }).join("") + "</ul></section>" : "";
+          "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + introRow(p) + '<ul class="side-ul d1">' + ss.filter(notIntro).map(function (s) { return rotRow(s, 1, open, r); }).join("") + "</ul></section>" : "";
       }).join("") +
       (r.also.length ? '<section class="side-part rot-also"><div class="side-part-head rot-also-head"><span class="badge b-rot">Also review</span><span>Linked from this rotation’s notes</span></div><ul class="side-ul d2">' +
         r.also.map(function (a) {
@@ -1833,9 +2018,9 @@ a.tr-flag:hover { text-decoration: underline; }
   function head(n, facts) {
     var s = splitHead(n.t), title = n.depth === 0 ? n.t : s[0];
     return crumbs(n) +
-      '<div class="eyebrow">' + badge(n) + '<span class="code">' + esc(n.code) + "</span><span>" + pages(n) + "</span>" +
+      '<div class="eyebrow">' + badge(n) + (n.intro ? "" : '<span class="code">' + esc(n.code) + "</span>") + "<span>" + pages(n) + "</span>" +
       (ROT && rotMembers(ROT).has(n) ? '<a class="rot-tag" href="#rot-' + ROT.id + '"><span class="badge b-rot">Rotation</span>' + esc(ROT.name) + "</a>" : "") + "</div>" +
-      "<h1" + (title.length > 90 ? ' class="long"' : "") + ">" + (n.depth ? '<span class="h-mk">' + esc(n.m) + "</span> " : "") + esc(title) + "</h1>" +
+      "<h1" + (title.length > 90 ? ' class="long"' : "") + ">" + (n.depth && !n.intro ? '<span class="h-mk">' + esc(n.m) + "</span> " : "") + esc(title) + "</h1>" +
       (n.depth && s[1] ? '<p class="lead">' + esc(s[1]) + "</p>" : "") + (!n.depth && n.about ? '<p class="lead">' + esc(n.about) + "</p>" : "") +
       (facts && facts.length ? '<ul class="facts">' + facts.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>" : "");
   }
@@ -1871,9 +2056,10 @@ a.tr-flag:hover { text-decoration: underline; }
     return '<section class="panel"><div class="panel-head">' + badge(p) + "<h2>" +
       (linkHead ? '<a href="#' + p.slug + '">' + esc(p.t) + "</a>" : esc(p.t)) + '</h2><span class="n">' + plural(p.count, "item", "items") + "</span></div>" + (p.about ? '<p class="panel-note">' + esc(p.about) +
         (TRPARTS.indexOf(p) >= 0 ? ' <a class="tr-go" href="#trials' + (TRPARTS.length > 1 ? "-" + p.slug : "") + '">Open the Trial finder</a>' : "") +
-        (GLPARTS.indexOf(p) >= 0 ? ' <a class="gl-go" href="#guidelines' + (GLPARTS.length > 1 ? "-" + p.slug : "") + '">Open the Guideline finder</a>' : "") + "</p>" : "") +
-      '<div class="sec-cols">' + p.kids.map(function (s) {
-        return '<div class="sec"><h3><a href="#' + s.slug + '">' + esc(s.m + " " + s.t) + "</a></h3>" + linkList(s.kids, true) + "</div>";
+        (GLPARTS.indexOf(p) >= 0 ? ' <a class="gl-go" href="#guidelines' + (GLPARTS.length > 1 ? "-" + p.slug : "") + '">Open the Guideline finder</a>' : "") +
+        p.kids.filter(function (s) { return s.intro; }).map(function (s) { return ' <a class="intro-go' + xc(p.exam) + '" href="#' + s.slug + '">Start with ' + esc(s.t) + "</a>"; }).join("") + "</p>" : "") +
+      '<div class="sec-cols">' + p.kids.filter(notIntro).map(function (s) {
+        return '<div class="sec"><h3><a href="#' + s.slug + '">' + esc(s.m + " " + s.t) + "</a></h3>" + (s.kids.length ? linkList(s.kids, true) : "") + "</div>";
       }).join("") + "</div></section>";
   }
   /* under the home tip: the readers do the checking. It asks them to send corrections, so it shows only when
@@ -1884,7 +2070,7 @@ a.tr-flag:hover { text-decoration: underline; }
       (RV.some(rvVis) ? 'Use Feedback, or Send info on the <a href="#review">Review page</a>.' : "Use the Feedback button.") + "</p>";
   }
   /* the color key's clause for the parts beyond the outline: "raspberry marks ECHO, the section beyond the outline, " */
-  var XCOLOR = { ECHO: "raspberry", TRIALS: "teal", GUIDELINES: "olive" };
+  var XCOLOR = { OSCE: "orange", ECHO: "raspberry", ULTRASOUND: "raspberry", TRIALS: "teal", GUIDELINES: "olive" };
   function xKey() {
     var xs = XEXAMS.filter(function (x) { return XCOLOR[x]; }).map(function (x) { return '<span class="swatch" style="background:var(--' + x.toLowerCase() + ')"></span>' + XCOLOR[x] + " marks " + x; });
     return xs.length ? (xs.length > 2 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(" and ")) +
@@ -1918,26 +2104,34 @@ a.tr-flag:hover { text-decoration: underline; }
   function renderPage(n) {
     var hasTr = !!trOnNode.get(n), hasGl = !!glOnNode.get(n);
     var trOnly = n.depth >= 3 && !n.sn && !n.kids.length && (hasTr || hasGl);   /* no study guide yet, but trials or guidelines to list */
-    var html = head(n, factsFor(n)) + (n.trN && n.depth < 3 ? trCta(n) : "") + (n.glN && n.depth < 3 ? glCta(n) : "") + glDisc(n) + rvBox(n) + (n.sn ? snSection(n) : "") +
+    var html = head(n, factsFor(n)) + (n.trN && n.depth < 3 ? trCta(n) : "") + (n.glN && n.depth < 3 ? glCta(n) : "") + glDisc(n) + osceDisc(n) + rvBox(n) + (n.sn ? snSection(n) : "") +
       (trOnly ? '<p class="empty-note">No study guide for this topic yet. Its ' + (hasTr && hasGl ? "trials and guidelines are" : hasTr ? "trials are" : "guidelines are") + " listed here.</p>" : "") +
-      trBox(n) + glBox(n) + tgBox(n) + pqBox(n) + (n.depth >= 1 ? notesBox() : "");
+      trBox(n) + glBox(n) + scanBox(n) + osceBox(n) + tgBox(n) + pqBox(n) + (n.depth >= 1 ? notesBox() : "");
     if (n.depth === 0) {
-      html += '<div class="blocks">' + n.kids.map(function (s) {
-        return '<section class="block"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(s.t) + "</a></h2>" +
-          '<p class="meta">' + plural(s.kids.length, "topic", "topics") + " · " + plural(s.count, "item", "items") + "</p>" + linkList(s.kids, true) + "</section>";
+      var intro = n.kids.filter(function (s) { return s.intro; })[0];   /* the page that opens the part (How the OSCE works) leads its index */
+      html += (intro ? '<p class="intro-link' + xc(n.exam) + '">' + rdIcon + '<span>Start with <a href="#' + intro.slug + '">' + esc(intro.t) + "</a></span></p>" : "") +
+        '<div class="blocks">' + n.kids.filter(notIntro).map(function (s) {
+        var page = s.extra && !s.kids.length;   /* a page of its own right under the part (the OSCE team pilot) */
+        return '<section class="block"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(s.t) + "</a>" + (page && s.sn ? pill(s) : "") + "</h2>" +
+          (page ? (s.sn ? (s.sn.b ? '<p class="meta">' + esc(s.sn.b) + "</p>" : "") : '<p class="meta">No study notes here yet.</p>') :
+          '<p class="meta">' + plural(s.kids.length, "topic", "topics") + (s.extra && s.count === s.kids.length ? "" : " · " + plural(s.count, "item", "items")) + "</p>" + linkList(s.kids, true)) + "</section>";   /* a group of single pages (ultrasound): its topics are its items */
       }).join("") + "</div>" + (n.trN ? chainsPanel(n) : "");   /* a trials part's stories go under its index, so the index comes first */
+    } else if (n.depth === 1 && !n.kids.length && n.extra) {   /* a page right under its part (How the OSCE works, the OSCE team pilot) */
+      html += n.sn ? "" : '<p class="empty-note">No study notes here yet.</p>';
     } else if (n.depth === 1) {
       html += '<div class="blocks">' + n.kids.map(function (t) {
-        var sp = splitHead(t.t);
-        return '<section class="block"><h2><a href="#' + t.slug + '"><span class="mk">' + esc(t.m) + "</span>" + esc(sp[0]) + "</a>" + (sp[1] ? '<span class="rest">' + esc(sp[1]) + "</span>" : "") + "</h2>" +
-          (t.kids.length ? '<p class="meta">' + plural(t.kids.length, "subtopic", "subtopics") + (t.p0 ? " · " + pages(t) : "") + "</p>" + linkList(t.kids, true) : '<p class="meta">' + (t.p0 ? pages(t) + " · no sub-items in the outline" : "No sub-items") + "</p>") + "</section>";
+        var sp = splitHead(t.t), page = t.extra && !t.kids.length;   /* a page of its own one level down (the ultrasound part's scan pages) */
+        return '<section class="block"><h2><a href="#' + t.slug + '"><span class="mk">' + esc(t.m) + "</span>" + esc(sp[0]) + "</a>" + (page && t.sn ? pill(t) : "") + (sp[1] ? '<span class="rest">' + esc(sp[1]) + "</span>" : "") + "</h2>" +
+          (t.kids.length ? '<p class="meta">' + plural(t.kids.length, "subtopic", "subtopics") + (t.p0 ? " · " + pages(t) : "") + "</p>" + linkList(t.kids, true) :
+            page ? (t.sn ? (t.sn.b ? '<p class="meta">' + esc(t.sn.b) + "</p>" : "") : '<p class="meta">No study notes here yet.</p>') :
+            '<p class="meta">' + (t.p0 ? pages(t) + " · no sub-items in the outline" : "No sub-items") + "</p>") + "</section>";
       }).join("") + "</div>";
     } else if (n.depth === 2) {
       html += n.kids.length ? '<div class="blocks">' + n.kids.map(function (s) {
         var sp = splitHead(s.t);
         return '<section class="block" data-code="' + s.code + '"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(sp[0]) + "</a>" + (sp[1] ? '<span class="rest">' + esc(sp[1]) + "</span>" : "") + "</h2>" +
           (s.trN ? '<p class="meta tr-n">' + trCount(s) + "</p>" : s.glN ? '<p class="meta tr-n">' + glCount(s) + "</p>" : "") + outline(s.kids) + "</section>";
-      }).join("") + "</div>" : '<p class="empty-note">' + (n.extra ? "No study notes here yet." : "The outline lists this topic without sub-items.") + "</p>";
+      }).join("") + "</div>" : n.extra && n.sn ? "" : '<p class="empty-note">' + (n.extra ? "No study notes here yet." : "The outline lists this topic without sub-items.") + "</p>";   /* a scan page with its note */
     } else {
       html += n.kids.length ? '<div class="blocks"><section class="block">' + outline(n.kids) + "</section></div>" : n.sn || trOnly ? "" : '<p class="empty-note">' + (n.extra ? "No study notes here yet." : "The outline lists this topic without sub-items.") + "</p>";
       var sibs = n.parent.kids.filter(hasPage);
@@ -1950,6 +2144,7 @@ a.tr-flag:hover { text-decoration: underline; }
     main.innerHTML = html + prevNext(n);
     trDecorate();
     figDecorate(n);
+    figTools();
     bindNotes(n);
     pqCyWatch();
     if (trState !== "ok" && main.querySelector(".tr-card")) trLoad().then(trFill, trFill);
@@ -2396,6 +2591,12 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   var GLDISC = "Plain-words summaries, not the official text. Not affiliated with or endorsed by any society named here. Read the original before acting on it.";
   function glDisc(n) { return n.exam === "GUIDELINES" && (n.depth === 0 || n.sn || glOnNode.get(n)) ? '<p class="gl-disc">' + GLDISC + "</p>" : ""; }
+  /* on every page of the OSCE stations part: whose material it is. With the Feedback button opening the form in a new tab (no box of its
+     own to carry the line about real exams), that line goes here too */
+  var OSCEDISC = "Study material written for this guide. Not affiliated with or endorsed by the American Board of Anesthesiology.";
+  function osceDisc(n) {
+    return n.exam === "OSCE" ? '<p class="osce-disc">' + OSCEDISC + (FB.mode === "link" ? " If you send feedback, please don’t send anything you remember from a real OSCE." : "") + "</p>" : "";
+  }
   /* the "Trials and guidelines" box: on a study-guide topic, the trials and guidelines topics whose notes link here and the guidelines
      whose records list it; on a trials topic, the guidelines topics that link to it; on a guidelines topic, the trials topics */
   function tgBox(n) {   /* grouped by part; a long group shows its first 6 rows and folds the rest */
@@ -2406,7 +2607,7 @@ a.tr-flag:hover { text-decoration: underline; }
     gls.slice().sort(function (a, b) { return (a.status === "current" ? 0 : 1) - (b.status === "current" ? 0 : 1) || b.year - a.year; }).forEach(function (g) { grp(g.node.part).gl.push(g); });
     grps.sort(function (a, b) { return a.p.idx - b.p.idx; });
     var kinds = grps.map(function (o) { return o.p.exam; });
-    var head = !n.extra || n.exam === "ECHO" ? "Trials and guidelines" : kinds.every(function (x) { return x === "GUIDELINES"; }) ? "Guidelines on this topic" :
+    var head = !n.extra || (n.exam !== "TRIALS" && n.exam !== "GUIDELINES") ? "Trials and guidelines" : kinds.every(function (x) { return x === "GUIDELINES"; }) ? "Guidelines on this topic" :
       kinds.every(function (x) { return x === "TRIALS"; }) ? "Trials on this topic" : "Trials and guidelines on this topic";
     return '<section class="tg-box" aria-labelledby="tg-h"><h2 id="tg-h">' + head + "</h2>" + grps.map(function (o) {
       var tr = o.p.exam === "TRIALS";
@@ -2420,6 +2621,23 @@ a.tr-flag:hover { text-decoration: underline; }
     }).join("") + "</section>";
   }
 
+
+  function osceBox(n) {   /* one group (the OSCE stations part), like the Scan pages box */
+    var from = (osFrom.get(n) || []).slice().sort(function (a, b) { return a.idx - b.idx; });
+    if (!from.length) return "";
+    var li = from.map(function (k) { return '<li><a href="#' + k.slug + '">' + esc((k.intro ? "" : k.code + " ") + splitHead(k.t)[0]) + "</a></li>"; }), shown = li.length > 8 ? 6 : li.length;
+    return '<section class="tg-box os-box" aria-labelledby="os-h"><h2 id="os-h">On the OSCE</h2><div class="tg-grp tg-o"><h3>' + badge(from[0].part) + "<span>" + esc(from[0].part.t) +
+      '</span><span class="tg-n">' + plural(from.length, "page", "pages") + "</span></h3><ul>" + li.slice(0, shown).join("") + "</ul>" +
+      (li.length > shown ? '<details class="tg-more"><summary>Show ' + (li.length - shown) + " more</summary><ul>" + li.slice(shown).join("") + "</ul></details>" : "") + "</div></section>";
+  }
+  function scanBox(n) {   /* one group (the ultrasound part); a long list shows its first 6 rows and folds the rest */
+    var from = (scFrom.get(n) || []).slice().sort(function (a, b) { return a.idx - b.idx; });
+    if (!from.length) return "";
+    var li = from.map(function (k) { return '<li><a href="#' + k.slug + '">' + esc(k.code + " " + splitHead(k.t)[0]) + "</a></li>"; }), shown = li.length > 8 ? 6 : li.length;
+    return '<section class="tg-box sc-box" aria-labelledby="sc-h"><h2 id="sc-h">Scan pages</h2><div class="tg-grp tg-s"><h3>' + badge(from[0].part) + "<span>" + esc(from[0].part.t) +
+      '</span><span class="tg-n">' + plural(from.length, "page", "pages") + "</span></h3><ul>" + li.slice(0, shown).join("") + "</ul>" +
+      (li.length > shown ? '<details class="tg-more"><summary>Show ' + (li.length - shown) + " more</summary><ul>" + li.slice(shown).join("") + "</ul></details>" : "") + "</div></section>";
+  }
 
   var GLF = { q: "", part: "", sec: "", soc: "", yr: "", st: "", kind: "", sort: "new", core: false, n: 50 }, glTimer = null;
   function glNew(o) { var f = { q: "", part: "", sec: "", soc: "", yr: "", st: "", kind: "", sort: GLF.sort, core: false, n: 50 }; Object.keys(o || {}).forEach(function (k) { f[k] = o[k]; }); return f; }
@@ -2721,7 +2939,7 @@ a.tr-flag:hover { text-decoration: underline; }
     var tm = !target && TRS.length ? /^trials(?:-([a-z0-9-]+))?$/.exec(h) : null, tsc = tm && tm[1] ? trScope((bySlug.get(tm[1]) || {}).code) || trPartOf((bySlug.get(tm[1]) || {}).code) : null;
     if (tm && (!tm[1] || tsc)) {
       setActive(null);
-      var fr = treeEl.querySelector('.side-finder[href="#' + h + '"]') || treeEl.querySelector(".side-finder:not(.gl):not(.side-read)");
+      var fr = treeEl.querySelector('.side-finder[href="#' + h + '"]') || treeEl.querySelector(".side-finder:not(.gl):not(.side-read):not(.side-intro)");
       if (fr) {
         fr.setAttribute("aria-current", "page");
         var fb = fr.getBoundingClientRect(), sb = side.getBoundingClientRect();
@@ -3154,6 +3372,8 @@ a.tr-flag:hover { text-decoration: underline; }
       document.getElementById("fb-about-general").checked = true;
     }
     takeShown();
+    var pg = currentPage();   /* on a page of the OSCE stations part (or about one of its pictures): nothing remembered from a real exam */
+    document.getElementById("fb-osce").hidden = !((pg && pg.exam === "OSCE") || (fbFig && fbFig.node && fbFig.node.exam === "OSCE"));
     var named = FB.mode === "form" && !!FB.fields.name;
     document.getElementById("fb-name-row").hidden = !named;
     if (named && !fbName.value) fbName.value = getItem("abn-fb-name") || "";
@@ -3485,6 +3705,7 @@ a.tr-flag:hover { text-decoration: underline; }
   function pqOptsRead() {
     var o = {};
     try { o = JSON.parse(getItem(OPTKEY) || "{}") || {}; } catch (e) { o = {}; }
+    o.exam = exAlias(o.exam);
     return {
       exam: ["both", "BASIC", "ADVANCED"].concat(PQX).indexOf(o.exam) >= 0 ? o.exam : ["BASIC", "ADVANCED"].concat(PQX).indexOf(filter) >= 0 ? filter : "both",
       scope: ["all", "rot", "pick"].indexOf(o.scope) >= 0 ? o.scope : "all",
@@ -4066,7 +4287,7 @@ a.tr-flag:hover { text-decoration: underline; }
       acct.applying = true;
       try {
         if (ch.keys.indexOf("exam-filter") >= 0) {
-          var v = getItem("exam-filter"), f = v === "BASIC" || v === "ADVANCED" || XEXAMS.indexOf(v) >= 0 ? v : "all", r = document.querySelector('input[name="exam"][value="' + f + '"]');
+          var v = exAlias(getItem("exam-filter")), f = v === "BASIC" || v === "ADVANCED" || XEXAMS.indexOf(v) >= 0 ? v : "all", r = document.querySelector('input[name="exam"][value="' + f + '"]');
           if (f !== filter && r) { r.checked = true; filter = f; applyFilter(); }
         }
         if (ch.keys.indexOf("abn-rotation") >= 0 && ROTS.length) {
