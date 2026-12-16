@@ -489,12 +489,13 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .nb-fig .fg-mid { text-anchor: middle; }
 .nb-fig .fg-end { text-anchor: end; }
 /* labels and moving parts: Hide labels hides every fg-lbl at once and nothing else moves; a moving part (g.fg-anim) shows only its first
-   frame until the reader presses Play, then the page shows one frame at a time (the frame on screen carries .on) */
+   frame until the reader presses Play, then the page shows one frame at a time (the frame on screen carries .on, the first frame too:
+   the rule that hides the first frame once playing starts leaves it alone when its turn comes or a pause lands on it) */
 .nb-fig .fg-lbl { pointer-events: none; }
 .nb-fig.lbl-off .fg-lbl { visibility: hidden; }
 .nb-fig .fg-frame { display: none; }
 .nb-fig .fg-anim > .fg-frame:first-child { display: inline; }
-.nb-fig .fg-anim[data-f] > .fg-frame:first-child { display: none; }
+.nb-fig .fg-anim[data-f] > .fg-frame:first-child:not(.on) { display: none; }
 .nb-fig .fg-anim > .fg-frame.on { display: inline; }
 .nb-fig-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 .nb-fig-tools .btn { padding: 5px 13px; }
