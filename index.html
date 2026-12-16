@@ -2053,20 +2053,22 @@ a.tr-flag:hover { text-decoration: underline; }
     if (n.depth === 0) {
       html += '<div class="blocks">' + n.kids.map(function (s) {
         return '<section class="block"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(s.t) + "</a></h2>" +
-          '<p class="meta">' + plural(s.kids.length, "topic", "topics") + " · " + plural(s.count, "item", "items") + "</p>" + linkList(s.kids, true) + "</section>";
+          '<p class="meta">' + plural(s.kids.length, "topic", "topics") + (s.extra && s.count === s.kids.length ? "" : " · " + plural(s.count, "item", "items")) + "</p>" + linkList(s.kids, true) + "</section>";   /* a group of single pages (ultrasound): its topics are its items */
       }).join("") + "</div>" + (n.trN ? chainsPanel(n) : "");   /* a trials part's stories go under its index, so the index comes first */
     } else if (n.depth === 1) {
       html += '<div class="blocks">' + n.kids.map(function (t) {
-        var sp = splitHead(t.t);
-        return '<section class="block"><h2><a href="#' + t.slug + '"><span class="mk">' + esc(t.m) + "</span>" + esc(sp[0]) + "</a>" + (sp[1] ? '<span class="rest">' + esc(sp[1]) + "</span>" : "") + "</h2>" +
-          (t.kids.length ? '<p class="meta">' + plural(t.kids.length, "subtopic", "subtopics") + (t.p0 ? " · " + pages(t) : "") + "</p>" + linkList(t.kids, true) : '<p class="meta">' + (t.p0 ? pages(t) + " · no sub-items in the outline" : "No sub-items") + "</p>") + "</section>";
+        var sp = splitHead(t.t), page = t.extra && !t.kids.length;   /* a page of its own one level down (the ultrasound part's scan pages) */
+        return '<section class="block"><h2><a href="#' + t.slug + '"><span class="mk">' + esc(t.m) + "</span>" + esc(sp[0]) + "</a>" + (page && t.sn ? pill(t) : "") + (sp[1] ? '<span class="rest">' + esc(sp[1]) + "</span>" : "") + "</h2>" +
+          (t.kids.length ? '<p class="meta">' + plural(t.kids.length, "subtopic", "subtopics") + (t.p0 ? " · " + pages(t) : "") + "</p>" + linkList(t.kids, true) :
+            page ? (t.sn ? (t.sn.b ? '<p class="meta">' + esc(t.sn.b) + "</p>" : "") : '<p class="meta">No study notes here yet.</p>') :
+            '<p class="meta">' + (t.p0 ? pages(t) + " · no sub-items in the outline" : "No sub-items") + "</p>") + "</section>";
       }).join("") + "</div>";
     } else if (n.depth === 2) {
       html += n.kids.length ? '<div class="blocks">' + n.kids.map(function (s) {
         var sp = splitHead(s.t);
         return '<section class="block" data-code="' + s.code + '"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(sp[0]) + "</a>" + (sp[1] ? '<span class="rest">' + esc(sp[1]) + "</span>" : "") + "</h2>" +
           (s.trN ? '<p class="meta tr-n">' + trCount(s) + "</p>" : s.glN ? '<p class="meta tr-n">' + glCount(s) + "</p>" : "") + outline(s.kids) + "</section>";
-      }).join("") + "</div>" : '<p class="empty-note">' + (n.extra ? "No study notes here yet." : "The outline lists this topic without sub-items.") + "</p>";
+      }).join("") + "</div>" : n.extra && n.sn ? "" : '<p class="empty-note">' + (n.extra ? "No study notes here yet." : "The outline lists this topic without sub-items.") + "</p>";   /* a scan page with its note */
     } else {
       html += n.kids.length ? '<div class="blocks"><section class="block">' + outline(n.kids) + "</section></div>" : n.sn || trOnly ? "" : '<p class="empty-note">' + (n.extra ? "No study notes here yet." : "The outline lists this topic without sub-items.") + "</p>";
       var sibs = n.parent.kids.filter(hasPage);
