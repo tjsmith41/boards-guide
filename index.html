@@ -49,6 +49,9 @@ img { max-width: 100%; }
   /* ... and GUIDELINES (critical care and anesthesia guidelines) in an olive */
   --guidelines: #5c6b00;
   --guidelines-tint: #eef2d6;
+  /* ... and OSCE (the OSCE stations part) in the orange of a cyclopropane cylinder */
+  --osce: #a8430a;
+  --osce-tint: #fbeee4;
   --air: #f4dd7c;
   --air-ink: #14221f;
   --shadow: 0 1px 2px rgb(20 34 31 / 0.06), 0 10px 28px rgb(20 34 31 / 0.10);
@@ -89,7 +92,7 @@ img { max-width: 100%; }
   :root:not([data-theme="light"]) {
     --bg: #0d1412; --surface: #131c1a; --sunken: #1a2522; --ink: #e1eae6; --muted: #98aaa3;
     --line: #24312d; --line-strong: #364843; --o2: #55c495; --o2-tint: #15302a; --n2o: #95b4f3; --n2o-tint: #1a2541; --echo: #f29cc6; --echo-tint: #3a1a2b;
-    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10;
+    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10; --osce: #ff8f4d; --osce-tint: #3a2214;
     --air: #5f5013; --air-ink: #f7eecf; --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.4);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5); --scrim: rgb(0 0 0 / 0.6); --on-accent: #0d1412; --danger: #f19185;
     --rot: #e3b47c; --rot-tint: #3a2a17; --rot-line: #8a6a40;
@@ -101,7 +104,7 @@ img { max-width: 100%; }
 :root[data-theme="dark"] {
   --bg: #0d1412; --surface: #131c1a; --sunken: #1a2522; --ink: #e1eae6; --muted: #98aaa3;
   --line: #24312d; --line-strong: #364843; --o2: #55c495; --o2-tint: #15302a; --n2o: #95b4f3; --n2o-tint: #1a2541; --echo: #f29cc6; --echo-tint: #3a1a2b;
-    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10;
+    --trials: #5fcfe0; --trials-tint: #102e35; --guidelines: #c5d86d; --guidelines-tint: #252b10; --osce: #ff8f4d; --osce-tint: #3a2214;
   --air: #5f5013; --air-ink: #f7eecf; --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.4);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5); --scrim: rgb(0 0 0 / 0.6); --on-accent: #0d1412; --danger: #f19185;
   --rot: #e3b47c; --rot-tint: #3a2a17; --rot-line: #8a6a40;
@@ -206,6 +209,7 @@ main { min-width: 0; max-width: 760px; padding-block: 30px 72px; }
 .side-part[data-exam="ECHO"] a[aria-current="page"], .side-part[data-exam="ULTRASOUND"] a[aria-current="page"] { background: var(--echo-tint); color: var(--echo); }
 .side-part[data-exam="TRIALS"] a[aria-current="page"] { background: var(--trials-tint); color: var(--trials); }
 .side-part[data-exam="GUIDELINES"] a[aria-current="page"] { background: var(--guidelines-tint); color: var(--guidelines); }
+.side-part[data-exam="OSCE"] a[aria-current="page"] { background: var(--osce-tint); color: var(--osce); }
 .side-row a[aria-current="page"] .mk { color: inherit; }
 
 /* ---------- badges, crumbs, headings ---------- */
@@ -215,6 +219,7 @@ main { min-width: 0; max-width: 760px; padding-block: 30px 72px; }
 .b-echo, .b-ultrasound { color: var(--echo); background: var(--echo-tint); }
 .b-trials { color: var(--trials); background: var(--trials-tint); }
 .b-guidelines { color: var(--guidelines); background: var(--guidelines-tint); }
+.b-osce { color: var(--osce); background: var(--osce-tint); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: var(--fs-sm); color: var(--muted); margin-bottom: 16px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -353,6 +358,7 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .side-part[data-exam="ECHO"] .side-row a.has-note::after, .side-part[data-exam="ULTRASOUND"] .side-row a.has-note::after { background: var(--echo); }
 .side-part[data-exam="TRIALS"] .side-row a.has-note::after { background: var(--trials); }
 .side-part[data-exam="GUIDELINES"] .side-row a.has-note::after { background: var(--guidelines); }
+.side-part[data-exam="OSCE"] .side-row a.has-note::after { background: var(--osce); }
 .ai-note { width: fit-content; max-width: 65ch; margin: 14px 0 0; padding: 8px 14px; border-radius: 8px; background: var(--air); color: var(--air-ink); font-size: var(--fs-ui); line-height: 1.45; }
 .tip { margin: 12px 0 0; font-size: var(--fs-ui); color: var(--muted); max-width: 65ch; }
 .tip.crowd strong { color: var(--ink); }
@@ -418,6 +424,7 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .sn.echo .sn-head h2, .sn.ultrasound .sn-head h2 { color: var(--echo); }
 .sn.trials .sn-head h2 { color: var(--trials); }
 .sn.guidelines .sn-head h2 { color: var(--guidelines); }
+.sn.osce .sn-head h2 { color: var(--osce); }
 .sn-meta { font-size: var(--fs-xs); color: var(--muted); }
 .b-draft { color: var(--air-ink); background: var(--air); }
 .sn-body { font-size: var(--fs-body); line-height: 1.6; max-width: 70ch; overflow-wrap: break-word; }
@@ -427,6 +434,7 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .sn.echo .nb-bl, .sn.ultrasound .nb-bl { border-left-color: var(--echo); background: var(--echo-tint); }
 .sn.trials .nb-bl { border-left-color: var(--trials); background: var(--trials-tint); }
 .sn.guidelines .nb-bl { border-left-color: var(--guidelines); background: var(--guidelines-tint); }
+.sn.osce .nb-bl { border-left-color: var(--osce); background: var(--osce-tint); }
 .sn-body .nb-h { font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; margin: 24px 0 8px; }
 .sn-body .nb-h .nb-cite { font: 400 var(--fs-sm)/1.4 var(--font-body); color: var(--muted); }
 .sn-body .nb-h4 { font-size: var(--fs-body); font-weight: 700; margin: 18px 0 6px; }
@@ -456,9 +464,11 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .sn.echo .nb-fig, .sn.ultrasound .nb-fig { --fg-accent: var(--echo); }
 .sn.trials .nb-fig { --fg-accent: var(--trials); }
 .sn.guidelines .nb-fig { --fg-accent: var(--guidelines); }
+.sn.osce .nb-fig { --fg-accent: var(--osce); }
 .sn .nb-media { --fg-accent: var(--o2); }
 .sn.adv .nb-media { --fg-accent: var(--n2o); }
 .sn.echo .nb-media, .sn.ultrasound .nb-media { --fg-accent: var(--echo); }
+.sn.osce .nb-media { --fg-accent: var(--osce); }
 .nb-fig-art { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .nb-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; fill: none; stroke: none; font-family: var(--font-body); font-size: 12px; }
 .nb-fig svg * { vector-effect: non-scaling-stroke; }
@@ -510,6 +520,7 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .pill.echo, .pill.ultrasound { color: var(--echo); background: var(--echo-tint); }
 .pill.trials { color: var(--trials); background: var(--trials-tint); }
 .pill.guidelines { color: var(--guidelines); background: var(--guidelines-tint); }
+.pill.osce { color: var(--osce); background: var(--osce-tint); }
 .ol-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .ol-link:hover { text-decoration-color: currentColor; }
 .ol-bl { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
@@ -547,10 +558,12 @@ mark { background: var(--air); color: var(--air-ink); border-radius: 3px; paddin
 .rot-also li[data-exam="ECHO"] a[aria-current="page"], .rot-also li[data-exam="ULTRASOUND"] a[aria-current="page"] { background: var(--echo-tint); color: var(--echo); }
 .rot-also li[data-exam="TRIALS"] a[aria-current="page"] { background: var(--trials-tint); color: var(--trials); }
 .rot-also li[data-exam="GUIDELINES"] a[aria-current="page"] { background: var(--guidelines-tint); color: var(--guidelines); }
+.rot-also li[data-exam="OSCE"] a[aria-current="page"] { background: var(--osce-tint); color: var(--osce); }
 .rot-also li[data-exam="ADVANCED"] .side-row a.has-note::after { background: var(--n2o); }
 .rot-also li[data-exam="ECHO"] .side-row a.has-note::after, .rot-also li[data-exam="ULTRASOUND"] .side-row a.has-note::after { background: var(--echo); }
 .rot-also li[data-exam="TRIALS"] .side-row a.has-note::after { background: var(--trials); }
 .rot-also li[data-exam="GUIDELINES"] .side-row a.has-note::after { background: var(--guidelines); }
+.rot-also li[data-exam="OSCE"] .side-row a.has-note::after { background: var(--osce); }
 .rot-empty { margin: 10px 8px 0; font-size: var(--fs-sm); color: var(--muted); }
 .rot-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--rot); font-weight: 700; text-decoration: none; }
 .rot-tag:hover { text-decoration: underline; text-underline-offset: 2px; }
@@ -1023,6 +1036,20 @@ a.tr-flag:hover { text-decoration: underline; }
 .gl-form .tr-check input { accent-color: var(--guidelines); }
 .gl-cta .btn svg, .tr-cta .btn svg { flex: none; }
 .res-short { font-weight: 400; color: var(--muted); }
+/* ---------- the OSCE stations part (exam name OSCE): the notice on each of its pages, the menu row and link of the page that opens it
+   (How the OSCE works), the "On the OSCE" box on the pages its pages name, and the feedback box's line on its pages. Year tags
+   ({from 2027} in a note) show in any part as a small label ---------- */
+.osce-disc { max-width: 70ch; margin: 14px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--osce-tint); font-size: var(--fs-sm); line-height: 1.5; }
+.side-part[data-exam="OSCE"] .side-intro { color: var(--osce); }
+.intro-go { font-weight: 700; }
+.intro-go.osce { color: var(--osce); }
+.intro-link { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: var(--fs-ui); }
+.intro-link svg { flex: none; }
+.intro-link.osce a { color: var(--osce); font-weight: 700; }
+.tg-box .tg-o a { color: var(--osce); }
+.fb-osce { margin: -8px 0 16px; padding: 8px 10px; border-radius: 8px; background: var(--osce-tint); font-size: var(--fs-sm); line-height: 1.45; }
+.yt { display: inline-block; margin: 0 1px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--sunken); color: var(--ink);
+  font: 700 0.6875rem/1.6 var(--font-body); letter-spacing: 0.02em; white-space: nowrap; vertical-align: 1px; }
 /* ---------- account: optional sign-in (shown only when config.json has a Firebase project) ---------- */
 .acct-btn.in svg { color: var(--o2); }
 .acct-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--surface); background: var(--muted); }
@@ -1157,6 +1184,7 @@ a.tr-flag:hover { text-decoration: underline; }
       </button>
     </div>
     <p class="dlg-sub" id="fb-sub">Sent privately.</p>
+    <p class="fb-osce" id="fb-osce" hidden>Please don’t send anything you remember from a real OSCE, such as its cases or what was asked.</p>
     <fieldset class="fb-about">
       <legend>About</legend>
       <label id="fb-topic-row"><input type="radio" name="fb-about" id="fb-about-topic" value="topic" checked><span id="fb-topic-label">This topic</span></label>
@@ -1224,6 +1252,9 @@ a.tr-flag:hover { text-decoration: underline; }
   function words(s) { return base(s).replace(/[^a-z0-9]+/g, " ").trim(); }
   /* index text: words split at punctuation, plus a copy with hyphens joined ("non depolarizing" and "nondepolarizing") */
   function norm(s) { return " " + words(s) + " " + base(s).replace(/[-‐‑]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " "; }
+  /* titles kept whole: an outline title splits at ": " into a heading and a lead ("Heart: Chambers, Valves ..."), but the OSCE stations
+     part's titles are short and read as one ("Station Guide: Monitors"), so they never split */
+  var WHOLE = new Set();
   function build(arr, parent, depth) {
     return arr.map(function (a) {
       var key = a[0].replace(/[.()]/g, "");
@@ -1232,8 +1263,15 @@ a.tr-flag:hover { text-decoration: underline; }
       n.slug = n.code.toLowerCase().replace(/\./g, "-");
       n.part = parent ? parent.part : n;
       n.exam = EXAM[n.part.code];
+      if (n.exam === "OSCE") WHOLE.add(n.t);
       n.extra = parent ? parent.extra : !!a[4];   /* in a part beyond the outline: no outline page numbers */
       if (!parent && a[4] && typeof a[4].a === "string") n.about = a[4].a;
+      /* a part's source labels by code (shown at the top of a page and the pages under it), and the page that opens the part (OSCE.H
+         How the OSCE works): its own menu row under the part's head, a link on the part page, no letter */
+      if (!parent && a[4] && a[4].l && typeof a[4].l === "object") n.labels = a[4].l;
+      if (!parent && a[4] && typeof a[4].h === "string") n.introCode = a[4].h;
+      n.src = n.part.labels && typeof n.part.labels[n.code] === "string" ? n.part.labels[n.code] : "";
+      n.intro = depth === 1 && n.part.introCode === n.code && !(a[3] && a[3].length);
       n.norm = norm(n.t);
       n.pathNorm = parent ? parent.pathNorm + " " + parent.norm : "";
       nodes.push(n); bySlug.set(n.slug, n);
@@ -1502,6 +1540,12 @@ a.tr-flag:hover { text-decoration: underline; }
   if (TNDATA.s && typeof TNDATA.s === "object") Object.keys(TNDATA.s).forEach(function (c) {
     var n = byCode.get(c), l = Array.isArray(TNDATA.s[c]) ? TNDATA.s[c].map(function (k) { return byCode.get(k); }).filter(function (k) { return k && k.extra && k !== n && k.part !== (n && n.part); }) : [];
     if (n && l.length) scFrom.set(n, l);
+  });
+  /* the "On the OSCE" box: on a page outside the OSCE stations part, the OSCE pages that name it (from the notes, at every build) */
+  var osFrom = new Map();
+  if (TNDATA.o && typeof TNDATA.o === "object") Object.keys(TNDATA.o).forEach(function (c) {
+    var n = byCode.get(c), l = Array.isArray(TNDATA.o[c]) ? TNDATA.o[c].map(function (k) { return byCode.get(k); }).filter(function (k) { return k && k.exam === "OSCE" && k !== n && k.part !== (n && n.part); }) : [];
+    if (n && l.length) osFrom.set(n, l);
   });
   var glIcon = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.75h6.5l3.5 3.5v11h-10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10.25l1.6 1.6 3-3.2M8 14.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function glPartN(p) { return GLS.filter(function (g) { return g.nodes.some(function (n) { return n.part === p; }); }).length; }
@@ -1784,7 +1828,7 @@ a.tr-flag:hover { text-decoration: underline; }
     return out + esc(text.slice(last));
   }
   function splitHead(t) {
-    var i = t.indexOf(": ");
+    var i = WHOLE.has(t) ? -1 : t.indexOf(": ");
     return (i > 0 && i <= 70) ? [t.slice(0, i), t.slice(i + 2)] : [t, null];
   }
   function fmt(t, re) {
@@ -1799,15 +1843,27 @@ a.tr-flag:hover { text-decoration: underline; }
     return s.slice(0, cut > 20 ? cut : max).replace(/[,;:]$/, "") + "…";
   }
   function badge(n) { return '<span class="badge ' + (n.exam === "BASIC" ? "b-basic" : n.exam === "ADVANCED" ? "b-adv" : "b-" + String(n.exam).toLowerCase()) + '">' + n.exam + "</span>"; }
-  function pages(n) { return !n.p0 ? "Beyond the ABA outline" : n.p0 === n.p1 ? "Outline p. " + n.p0 : "Outline pp. " + n.p0 + "–" + n.p1; }
+  function pages(n) { return !n.p0 ? srcLabel(n) : n.p0 === n.p1 ? "Outline p. " + n.p0 : "Outline pp. " + n.p0 + "–" + n.p1; }
+  /* where a page beyond the outline comes from: the nearest source label its part gives (a page, or a page above it), else the part's own */
+  function srcLabel(n) {
+    for (var x = n; x; x = x.parent) if (x.src) return x.src;
+    return n.exam === "OSCE" ? "From the ABA’s OSCE content outline" : "Beyond the ABA outline";
+  }
   function plural(k, one, many) { return k.toLocaleString() + " " + (k === 1 ? one : many); }
   function ancestorAt(n, d) { while (n.depth > d) n = n.parent; return n; }
-  function label(n) { return n.depth === 0 ? n.t.replace(/ in Anesthesiology$/, "") : n.m + " " + short(n.t); }
+  function label(n) { return n.depth === 0 ? n.t.replace(/ in Anesthesiology$/, "") : n.intro ? short(n.t) : n.m + " " + short(n.t); }
   function visiblePart(p) { return filter === "all" || p.exam === filter; }
 
   /* ---------- sidebar ---------- */
   var chevron = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function notIntro(k) { return !k.intro; }
+  /* the page that opens a part (OSCE.H How the OSCE works): a row of its own under the part's head, with a book icon, in place of a lettered row */
+  function introRow(p) {
+    var k = p.kids.filter(function (x) { return x.intro; })[0];
+    return k ? '<a class="side-finder side-intro" href="#' + k.slug + '" data-slug="' + k.slug + '">' + rdIcon + "<span>" + esc(k.t) + "</span></a>" : "";
+  }
   function sideList(kids, depth) {
+    kids = kids.filter(notIntro);
     if (!kids.length || depth > 3) return "";
     return '<ul class="side-ul d' + depth + '"' + (depth >= 3 ? " hidden" : "") + ">" + kids.map(function (k) {
       var has = depth < 3 && k.kids.length > 0;
@@ -1819,7 +1875,7 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   var fullTree = tree.map(function (p) {
     return '<section class="side-part" data-exam="' + p.exam + '"><a class="side-part-head" href="#' + p.slug + '" data-slug="' + p.slug + '">' + badge(p) +
-      "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + sideList(p.kids, 1) + "</section>";
+      "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + introRow(p) + sideList(p.kids, 1) + "</section>";
   }).join("");
   /* context to put before a start section's name when the outline's own title is generic ("Clinical Science") or repeats ("Brain" under both Physiology and Anatomy) */
   var GENERIC = /^(Physiology|Anatomy|Pharmacology|Biochemistry|Clinical Sciences?|Treatment|Pathophysiology|General Concepts|Definitions)$/;
@@ -1847,7 +1903,7 @@ a.tr-flag:hover { text-decoration: underline; }
       tree.map(function (p) {
         var ss = r.start.filter(function (s) { return s.part === p; });
         return ss.length ? '<section class="side-part" data-exam="' + p.exam + '"><a class="side-part-head" href="#' + p.slug + '" data-slug="' + p.slug + '">' + badge(p) +
-          "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + '<ul class="side-ul d1">' + ss.map(function (s) { return rotRow(s, 1, open, r); }).join("") + "</ul></section>" : "";
+          "<span>" + esc(p.t) + "</span></a>" + trFinderRow(p) + glFinderRow(p) + introRow(p) + '<ul class="side-ul d1">' + ss.filter(notIntro).map(function (s) { return rotRow(s, 1, open, r); }).join("") + "</ul></section>" : "";
       }).join("") +
       (r.also.length ? '<section class="side-part rot-also"><div class="side-part-head rot-also-head"><span class="badge b-rot">Also review</span><span>Linked from this rotation’s notes</span></div><ul class="side-ul d2">' +
         r.also.map(function (a) {
@@ -1962,9 +2018,9 @@ a.tr-flag:hover { text-decoration: underline; }
   function head(n, facts) {
     var s = splitHead(n.t), title = n.depth === 0 ? n.t : s[0];
     return crumbs(n) +
-      '<div class="eyebrow">' + badge(n) + '<span class="code">' + esc(n.code) + "</span><span>" + pages(n) + "</span>" +
+      '<div class="eyebrow">' + badge(n) + (n.intro ? "" : '<span class="code">' + esc(n.code) + "</span>") + "<span>" + pages(n) + "</span>" +
       (ROT && rotMembers(ROT).has(n) ? '<a class="rot-tag" href="#rot-' + ROT.id + '"><span class="badge b-rot">Rotation</span>' + esc(ROT.name) + "</a>" : "") + "</div>" +
-      "<h1" + (title.length > 90 ? ' class="long"' : "") + ">" + (n.depth ? '<span class="h-mk">' + esc(n.m) + "</span> " : "") + esc(title) + "</h1>" +
+      "<h1" + (title.length > 90 ? ' class="long"' : "") + ">" + (n.depth && !n.intro ? '<span class="h-mk">' + esc(n.m) + "</span> " : "") + esc(title) + "</h1>" +
       (n.depth && s[1] ? '<p class="lead">' + esc(s[1]) + "</p>" : "") + (!n.depth && n.about ? '<p class="lead">' + esc(n.about) + "</p>" : "") +
       (facts && facts.length ? '<ul class="facts">' + facts.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>" : "");
   }
@@ -2000,9 +2056,10 @@ a.tr-flag:hover { text-decoration: underline; }
     return '<section class="panel"><div class="panel-head">' + badge(p) + "<h2>" +
       (linkHead ? '<a href="#' + p.slug + '">' + esc(p.t) + "</a>" : esc(p.t)) + '</h2><span class="n">' + plural(p.count, "item", "items") + "</span></div>" + (p.about ? '<p class="panel-note">' + esc(p.about) +
         (TRPARTS.indexOf(p) >= 0 ? ' <a class="tr-go" href="#trials' + (TRPARTS.length > 1 ? "-" + p.slug : "") + '">Open the Trial finder</a>' : "") +
-        (GLPARTS.indexOf(p) >= 0 ? ' <a class="gl-go" href="#guidelines' + (GLPARTS.length > 1 ? "-" + p.slug : "") + '">Open the Guideline finder</a>' : "") + "</p>" : "") +
-      '<div class="sec-cols">' + p.kids.map(function (s) {
-        return '<div class="sec"><h3><a href="#' + s.slug + '">' + esc(s.m + " " + s.t) + "</a></h3>" + linkList(s.kids, true) + "</div>";
+        (GLPARTS.indexOf(p) >= 0 ? ' <a class="gl-go" href="#guidelines' + (GLPARTS.length > 1 ? "-" + p.slug : "") + '">Open the Guideline finder</a>' : "") +
+        p.kids.filter(function (s) { return s.intro; }).map(function (s) { return ' <a class="intro-go' + xc(p.exam) + '" href="#' + s.slug + '">Start with ' + esc(s.t) + "</a>"; }).join("") + "</p>" : "") +
+      '<div class="sec-cols">' + p.kids.filter(notIntro).map(function (s) {
+        return '<div class="sec"><h3><a href="#' + s.slug + '">' + esc(s.m + " " + s.t) + "</a></h3>" + (s.kids.length ? linkList(s.kids, true) : "") + "</div>";
       }).join("") + "</div></section>";
   }
   /* under the home tip: the readers do the checking. It asks them to send corrections, so it shows only when
@@ -2013,7 +2070,7 @@ a.tr-flag:hover { text-decoration: underline; }
       (RV.some(rvVis) ? 'Use Feedback, or Send info on the <a href="#review">Review page</a>.' : "Use the Feedback button.") + "</p>";
   }
   /* the color key's clause for the parts beyond the outline: "raspberry marks ECHO, the section beyond the outline, " */
-  var XCOLOR = { ECHO: "raspberry", ULTRASOUND: "raspberry", TRIALS: "teal", GUIDELINES: "olive" };
+  var XCOLOR = { OSCE: "orange", ECHO: "raspberry", ULTRASOUND: "raspberry", TRIALS: "teal", GUIDELINES: "olive" };
   function xKey() {
     var xs = XEXAMS.filter(function (x) { return XCOLOR[x]; }).map(function (x) { return '<span class="swatch" style="background:var(--' + x.toLowerCase() + ')"></span>' + XCOLOR[x] + " marks " + x; });
     return xs.length ? (xs.length > 2 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(" and ")) +
@@ -2047,14 +2104,20 @@ a.tr-flag:hover { text-decoration: underline; }
   function renderPage(n) {
     var hasTr = !!trOnNode.get(n), hasGl = !!glOnNode.get(n);
     var trOnly = n.depth >= 3 && !n.sn && !n.kids.length && (hasTr || hasGl);   /* no study guide yet, but trials or guidelines to list */
-    var html = head(n, factsFor(n)) + (n.trN && n.depth < 3 ? trCta(n) : "") + (n.glN && n.depth < 3 ? glCta(n) : "") + glDisc(n) + rvBox(n) + (n.sn ? snSection(n) : "") +
+    var html = head(n, factsFor(n)) + (n.trN && n.depth < 3 ? trCta(n) : "") + (n.glN && n.depth < 3 ? glCta(n) : "") + glDisc(n) + osceDisc(n) + rvBox(n) + (n.sn ? snSection(n) : "") +
       (trOnly ? '<p class="empty-note">No study guide for this topic yet. Its ' + (hasTr && hasGl ? "trials and guidelines are" : hasTr ? "trials are" : "guidelines are") + " listed here.</p>" : "") +
-      trBox(n) + glBox(n) + scanBox(n) + tgBox(n) + pqBox(n) + (n.depth >= 1 ? notesBox() : "");
+      trBox(n) + glBox(n) + scanBox(n) + osceBox(n) + tgBox(n) + pqBox(n) + (n.depth >= 1 ? notesBox() : "");
     if (n.depth === 0) {
-      html += '<div class="blocks">' + n.kids.map(function (s) {
-        return '<section class="block"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(s.t) + "</a></h2>" +
-          '<p class="meta">' + plural(s.kids.length, "topic", "topics") + (s.extra && s.count === s.kids.length ? "" : " · " + plural(s.count, "item", "items")) + "</p>" + linkList(s.kids, true) + "</section>";   /* a group of single pages (ultrasound): its topics are its items */
+      var intro = n.kids.filter(function (s) { return s.intro; })[0];   /* the page that opens the part (How the OSCE works) leads its index */
+      html += (intro ? '<p class="intro-link' + xc(n.exam) + '">' + rdIcon + '<span>Start with <a href="#' + intro.slug + '">' + esc(intro.t) + "</a></span></p>" : "") +
+        '<div class="blocks">' + n.kids.filter(notIntro).map(function (s) {
+        var page = s.extra && !s.kids.length;   /* a page of its own right under the part (the OSCE team pilot) */
+        return '<section class="block"><h2><a href="#' + s.slug + '"><span class="mk">' + esc(s.m) + "</span>" + esc(s.t) + "</a>" + (page && s.sn ? pill(s) : "") + "</h2>" +
+          (page ? (s.sn ? (s.sn.b ? '<p class="meta">' + esc(s.sn.b) + "</p>" : "") : '<p class="meta">No study notes here yet.</p>') :
+          '<p class="meta">' + plural(s.kids.length, "topic", "topics") + (s.extra && s.count === s.kids.length ? "" : " · " + plural(s.count, "item", "items")) + "</p>" + linkList(s.kids, true)) + "</section>";   /* a group of single pages (ultrasound): its topics are its items */
       }).join("") + "</div>" + (n.trN ? chainsPanel(n) : "");   /* a trials part's stories go under its index, so the index comes first */
+    } else if (n.depth === 1 && !n.kids.length && n.extra) {   /* a page right under its part (How the OSCE works, the OSCE team pilot) */
+      html += n.sn ? "" : '<p class="empty-note">No study notes here yet.</p>';
     } else if (n.depth === 1) {
       html += '<div class="blocks">' + n.kids.map(function (t) {
         var sp = splitHead(t.t), page = t.extra && !t.kids.length;   /* a page of its own one level down (the ultrasound part's scan pages) */
@@ -2528,6 +2591,12 @@ a.tr-flag:hover { text-decoration: underline; }
   }
   var GLDISC = "Plain-words summaries, not the official text. Not affiliated with or endorsed by any society named here. Read the original before acting on it.";
   function glDisc(n) { return n.exam === "GUIDELINES" && (n.depth === 0 || n.sn || glOnNode.get(n)) ? '<p class="gl-disc">' + GLDISC + "</p>" : ""; }
+  /* on every page of the OSCE stations part: whose material it is. With the Feedback button opening the form in a new tab (no box of its
+     own to carry the line about real exams), that line goes here too */
+  var OSCEDISC = "Study material written for this guide. Not affiliated with or endorsed by the American Board of Anesthesiology.";
+  function osceDisc(n) {
+    return n.exam === "OSCE" ? '<p class="osce-disc">' + OSCEDISC + (FB.mode === "link" ? " If you send feedback, please don’t send anything you remember from a real OSCE." : "") + "</p>" : "";
+  }
   /* the "Trials and guidelines" box: on a study-guide topic, the trials and guidelines topics whose notes link here and the guidelines
      whose records list it; on a trials topic, the guidelines topics that link to it; on a guidelines topic, the trials topics */
   function tgBox(n) {   /* grouped by part; a long group shows its first 6 rows and folds the rest */
@@ -2553,6 +2622,14 @@ a.tr-flag:hover { text-decoration: underline; }
   }
 
 
+  function osceBox(n) {   /* one group (the OSCE stations part), like the Scan pages box */
+    var from = (osFrom.get(n) || []).slice().sort(function (a, b) { return a.idx - b.idx; });
+    if (!from.length) return "";
+    var li = from.map(function (k) { return '<li><a href="#' + k.slug + '">' + esc((k.intro ? "" : k.code + " ") + splitHead(k.t)[0]) + "</a></li>"; }), shown = li.length > 8 ? 6 : li.length;
+    return '<section class="tg-box os-box" aria-labelledby="os-h"><h2 id="os-h">On the OSCE</h2><div class="tg-grp tg-o"><h3>' + badge(from[0].part) + "<span>" + esc(from[0].part.t) +
+      '</span><span class="tg-n">' + plural(from.length, "page", "pages") + "</span></h3><ul>" + li.slice(0, shown).join("") + "</ul>" +
+      (li.length > shown ? '<details class="tg-more"><summary>Show ' + (li.length - shown) + " more</summary><ul>" + li.slice(shown).join("") + "</ul></details>" : "") + "</div></section>";
+  }
   function scanBox(n) {   /* one group (the ultrasound part); a long list shows its first 6 rows and folds the rest */
     var from = (scFrom.get(n) || []).slice().sort(function (a, b) { return a.idx - b.idx; });
     if (!from.length) return "";
@@ -2862,7 +2939,7 @@ a.tr-flag:hover { text-decoration: underline; }
     var tm = !target && TRS.length ? /^trials(?:-([a-z0-9-]+))?$/.exec(h) : null, tsc = tm && tm[1] ? trScope((bySlug.get(tm[1]) || {}).code) || trPartOf((bySlug.get(tm[1]) || {}).code) : null;
     if (tm && (!tm[1] || tsc)) {
       setActive(null);
-      var fr = treeEl.querySelector('.side-finder[href="#' + h + '"]') || treeEl.querySelector(".side-finder:not(.gl):not(.side-read)");
+      var fr = treeEl.querySelector('.side-finder[href="#' + h + '"]') || treeEl.querySelector(".side-finder:not(.gl):not(.side-read):not(.side-intro)");
       if (fr) {
         fr.setAttribute("aria-current", "page");
         var fb = fr.getBoundingClientRect(), sb = side.getBoundingClientRect();
@@ -3295,6 +3372,8 @@ a.tr-flag:hover { text-decoration: underline; }
       document.getElementById("fb-about-general").checked = true;
     }
     takeShown();
+    var pg = currentPage();   /* on a page of the OSCE stations part (or about one of its pictures): nothing remembered from a real exam */
+    document.getElementById("fb-osce").hidden = !((pg && pg.exam === "OSCE") || (fbFig && fbFig.node && fbFig.node.exam === "OSCE"));
     var named = FB.mode === "form" && !!FB.fields.name;
     document.getElementById("fb-name-row").hidden = !named;
     if (named && !fbName.value) fbName.value = getItem("abn-fb-name") || "";
