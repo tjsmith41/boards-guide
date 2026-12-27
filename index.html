@@ -1093,9 +1093,7 @@ a.tr-flag:hover { text-decoration: underline; }
 .cp-sec { margin-top: 32px; max-width: 72ch; scroll-margin-top: calc(var(--hdr) + 16px); }
 .cp-sec h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h2); line-height: 1.25; }
 .cp-sec h2:focus { outline: none; }
-.cp-every { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.cp-every p + p { margin-top: 8px; }
-.cp-every .cp-every-src { margin-top: 6px; font-size: var(--fs-sm); color: var(--muted); }
+.cp-every { max-width: 65ch; margin: 12px 0 0; font-size: var(--fs-ui); line-height: 1.5; }
 .cp-sec p { margin: 0; line-height: 1.6; overflow-wrap: break-word; }
 .cp-sec ul.cp-l, .cp-sec ol.cp-l { margin: 0; padding-left: 1.35em; }
 .cp-l li { margin: 8px 0; padding-left: 3px; line-height: 1.55; overflow-wrap: break-word; }
@@ -2389,6 +2387,11 @@ a.tr-flag:hover { text-decoration: underline; }
       (f ? ' <button type="button" class="linkish" data-cp-reset>Show all cases</button>' : "");
     document.getElementById("cp-tools").hidden = f;
   }
+  /* one line above the case list, for a point that applies to every patient and so isn't repeated on the cases' own pages */
+  function cpEvery() {
+    var n = byCode.get("I.A.4.b.10");
+    return '<p class="cp-every"><strong>Every patient:</strong> ask if their mother, or her mother, came from Venezuela. If yes, plan to avoid all volatile agents (brain injury and deaths reported).' + (n ? ' <a href="#' + n.slug + '">Full alert</a>' : "") + "</p>";
+  }
   function renderCases(gid, keep) {
     var rots = ROTS.filter(function (r) { return rotCases(r).length; }), nops = CPS.reduce(function (s, c) { return s + c.ops.length; }, 0);
     if (CPF.rot === null || (CPF.rot && !rotById.has(CPF.rot))) CPF.rot = ROT && rotCases(ROT).length ? ROT.id : "";   /* the first time, the picked rotation's cases */
@@ -2399,7 +2402,7 @@ a.tr-flag:hover { text-decoration: underline; }
       '<ul class="facts"><li><b>' + CPS.length.toLocaleString() + "</b> " + (CPS.length === 1 ? "case" : "cases") + "</li><li><b>" + nops.toLocaleString() + "</b> " + (nops === 1 ? "operation" : "operations") + "</li></ul>" +
       '<p class="cp-first">These are general plans to think from. The plan made for the actual patient comes first.</p>' +
       '<p class="ai-note"><strong>Made by AI.</strong> Everything here should be independently verified.</p>' +
-      '<form class="tr-form cp-form" id="cp-form" role="search" aria-label="Find a case" novalidate>' +
+      cpEvery() + '<form class="tr-form cp-form" id="cp-form" role="search" aria-label="Find a case" novalidate>' +
       '<label class="wide" for="cp-q">Operation<input type="search" id="cp-q" value="' + esc(CPF.q) + '" placeholder="Such as hip fracture, CABG or tonsillectomy" autocomplete="off" spellcheck="false"></label>' +
       (rots.length ? trSel("cp-rot", "Rotation", trOpt("", "All rotations", CPF.rot) + rots.map(function (r) { return trOpt(r.id, r.name, CPF.rot); }).join("")) : "") + "</form>" +
       '<div class="cp-bar"><p class="tr-count" id="cp-count" role="status"></p><div class="cp-tools" id="cp-tools"><button type="button" class="linkish" data-cp-all="1">Open all</button><button type="button" class="linkish" data-cp-all="">Close all</button></div></div>' +
@@ -2422,13 +2425,6 @@ a.tr-flag:hover { text-decoration: underline; }
     });
     return out;
   }
-  /* one line on every case's page, for a point that applies to every general anesthetic */
-  function cpEvery() {
-    var n = byCode.get("I.A.4.b.10"), l = function (u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>"; };
-    return '<div class="cp-every"><p><strong>Every patient:</strong> ask whether their mother, or her mother, came from Venezuela. Healthy children and adults with that ancestry have had severe brain injury or died after anesthesia, almost all with sevoflurane. A gene variant passed down from the mother is the suspected cause.</p>' +
-      "<p>If the answer is yes, plan to avoid all volatile agents until more is known. Use regional anesthesia when it suits the surgery, otherwise IV anesthesia with processed EEG monitoring, and weigh how urgent the surgery is. How safe propofol is in these patients isn’t settled." + (n ? ' <a href="#' + n.slug + '">Read the full alert</a>' : "") + "</p>" +
-      '<p class="cp-every-src">Sources: ' + l("https://www.asahq.org/advocating-for-you/genetic-anesthesia-neurologic-mortality-risks", "American Society of Anesthesiologists and Society for Pediatric Anesthesia, January 2026") + ", " + l("https://www.apsf.org/article/perioperative-practices-for-patients-of-venezuelan-ancestry/", "Anesthesia Patient Safety Foundation, March 2026") + " and " + l("https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerts-health-care-providers-cases-neurologic-complications-general-anesthesia-linked-genetic", "Food and Drug Administration, July 2026") + ".</p></div>";
-  }
   function cpBody(c, d) {
     var ul = function (list, tag) { return "<" + tag + ' class="cp-l">' + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</" + tag + ">"; };
     var par = function (t) { return "<p>" + esc(t) + "</p>"; };
@@ -2440,7 +2436,7 @@ a.tr-flag:hover { text-decoration: underline; }
     var srcs = function (h, how) { var l = d.sources.filter(function (x) { return how.indexOf(x.read) >= 0; }); return l.length ? "<h3>" + h + "</h3><ul>" + l.map(cpSrc).join("") + "</ul>" : ""; };
     var html = sec("surgery", "The operation", "The operation", par(d.surgery) +
         (facts.length ? '<dl class="cp-facts">' + facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" : "")) +
-      sec("before", "Before the case", "Before", ul(d.before, "ul") + cpEvery()) +
+      sec("before", "Before the case", "Before", ul(d.before, "ul")) +
       sec("setup", "Set up", "Set up", ul(d.setup, "ul")) +
       sec("anesthetic", "Running the anesthetic", "The anesthetic", ul(d.anesthetic, "ol")) +
       (d.choice ? sec("choice", "Where there’s a real choice", "The choice", '<div class="cp-choice">' + par(d.choice) + "</div>") : "") +
